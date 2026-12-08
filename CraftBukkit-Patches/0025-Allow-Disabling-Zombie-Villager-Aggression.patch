@@ -1,4 +1,4 @@
-From 52a87b9b43299cba268c94ae75c8ef4b009af51d Mon Sep 17 00:00:00 2001
+From 97d64ad0b7769c389d2c163d7bef7a47d84c00eb Mon Sep 17 00:00:00 2001
 From: Dylan Xaldin <Puremin0rez515@gmail.com>
 Date: Thu, 12 Dec 2013 18:05:03 -0600
 Subject: [PATCH] Allow Disabling Zombie Villager Aggression
@@ -6,10 +6,10 @@ Subject: [PATCH] Allow Disabling Zombie Villager Aggression
 Ability to configure if Zombies will be aggressive towards Villagers.
 
 diff --git a/src/main/java/net/minecraft/world/entity/monster/zombie/Zombie.java b/src/main/java/net/minecraft/world/entity/monster/zombie/Zombie.java
-index 8657f429a..8cb6803b0 100644
+index 6feb6229b..cef00923e 100644
 --- a/src/main/java/net/minecraft/world/entity/monster/zombie/Zombie.java
 +++ b/src/main/java/net/minecraft/world/entity/monster/zombie/Zombie.java
-@@ -140,7 +140,7 @@ public class Zombie extends Monster {
+@@ -150,7 +150,7 @@ public class Zombie extends Monster {
          this.goalSelector.addGoal(7, new WaterAvoidingRandomStrollGoal(this, 1.0D));
          this.targetSelector.addGoal(1, (new HurtByTargetGoal(this, new Class[0])).setAlertOthers(ZombifiedPiglin.class));
          this.targetSelector.addGoal(2, new NearestAttackableTargetGoal(this, Player.class, true));

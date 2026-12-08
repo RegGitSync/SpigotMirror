@@ -1,14 +1,14 @@
-From 5cb782851ba2cbccca88f44faec5921c08acca34 Mon Sep 17 00:00:00 2001
+From 7249c0dfc029939c142c90fd1b45eca4d65cbc90 Mon Sep 17 00:00:00 2001
 From: md_5 <git@md-5.net>
 Date: Sat, 14 Dec 2019 10:26:52 +1100
 Subject: [PATCH] Add log-villager-deaths option
 
 
 diff --git a/src/main/java/net/minecraft/world/entity/LivingEntity.java b/src/main/java/net/minecraft/world/entity/LivingEntity.java
-index 036bfc9da..cf0d645de 100644
+index 6fcca0d35..76a02544d 100644
 --- a/src/main/java/net/minecraft/world/entity/LivingEntity.java
 +++ b/src/main/java/net/minecraft/world/entity/LivingEntity.java
-@@ -1879,7 +1879,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -1920,7 +1920,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
  
              this.stopUsingItem();
              if (!this.level().isClientSide() && this.hasCustomName()) {
@@ -18,10 +18,10 @@ index 036bfc9da..cf0d645de 100644
  
              this.handleKillingBlow();
 diff --git a/src/main/java/net/minecraft/world/entity/npc/villager/Villager.java b/src/main/java/net/minecraft/world/entity/npc/villager/Villager.java
-index 04f33e885..0076d640f 100644
+index 5362c1381..a134a7eb9 100644
 --- a/src/main/java/net/minecraft/world/entity/npc/villager/Villager.java
 +++ b/src/main/java/net/minecraft/world/entity/npc/villager/Villager.java
-@@ -630,7 +630,7 @@ public class Villager extends AbstractVillager implements VillagerDataHolder, Re
+@@ -627,7 +627,7 @@ public class Villager extends AbstractVillager implements VillagerDataHolder, Re
  
      @Override
      public void die(DamageSource source) {

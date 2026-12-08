@@ -1,11 +1,11 @@
-From 8ee1eb7391cf3d724642f3a830595f496df233a1 Mon Sep 17 00:00:00 2001
+From 600b194e1a70c5a7b399b5a6b18180bb2f1b6561 Mon Sep 17 00:00:00 2001
 From: md_5 <git@md-5.net>
 Date: Sun, 27 Jul 2014 20:46:04 +1000
 Subject: [PATCH] Apply NBTReadLimiter to more things.
 
 
 diff --git a/src/main/java/net/minecraft/nbt/NbtIo.java b/src/main/java/net/minecraft/nbt/NbtIo.java
-index 7540669bc..ee4207dff 100644
+index d4416b0e3..6d812c643 100644
 --- a/src/main/java/net/minecraft/nbt/NbtIo.java
 +++ b/src/main/java/net/minecraft/nbt/NbtIo.java
 @@ -109,6 +109,12 @@ public class NbtIo {

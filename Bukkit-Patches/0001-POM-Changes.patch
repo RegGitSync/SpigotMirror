@@ -1,4 +1,4 @@
-From 952720d8d4a00bc71f75732caff165ec7ea974ef Mon Sep 17 00:00:00 2001
+From 82d40c2ec26b6272c5c2adb48b514d8eb3996b3e Mon Sep 17 00:00:00 2001
 From: md_5 <git@md-5.net>
 Date: Sun, 2 Jun 2013 10:36:24 +1000
 Subject: [PATCH] POM Changes
@@ -20,7 +20,7 @@ index c6dc8fc9..72f903b7 100644
          <!-- See https://checkstyle.org/checks/imports/index.html -->
          <module name="AvoidStarImport">
 diff --git a/pom.xml b/pom.xml
-index e270a30b..2d8b124f 100644
+index 9c3413e3..e2c37dfa 100644
 --- a/pom.xml
 +++ b/pom.xml
 @@ -3,14 +3,14 @@
@@ -31,7 +31,7 @@ index e270a30b..2d8b124f 100644
 -    <artifactId>bukkit</artifactId>
 +    <groupId>org.spigotmc</groupId>
 +    <artifactId>spigot-api</artifactId>
-     <version>26.3-R0.1-SNAPSHOT</version>
+     <version>26.4-R0.1-SNAPSHOT</version>
      <packaging>jar</packaging>
  
 -    <name>Bukkit</name>

@@ -1,11 +1,11 @@
-From 20fc21cab8e4450dcdb831272c7942966a697fe8 Mon Sep 17 00:00:00 2001
+From 652d2997489bb61f73a0c01246e1983aa9ade70b Mon Sep 17 00:00:00 2001
 From: md_5 <git@md-5.net>
 Date: Sat, 13 Dec 2014 02:59:14 +0100
 Subject: [PATCH] BungeeCord API
 
 
 diff --git a/pom.xml b/pom.xml
-index 27c0e845..7a9b86f8 100644
+index e2c37dfa..60ec31b1 100644
 --- a/pom.xml
 +++ b/pom.xml
 @@ -51,6 +51,13 @@
@@ -362,10 +362,10 @@ index 4b6b9540..284be63a 100644
  
      @NotNull
 diff --git a/src/main/java/org/bukkit/entity/Player.java b/src/main/java/org/bukkit/entity/Player.java
-index d707b2bc..52b84378 100644
+index ce2f1a48..64b8260e 100644
 --- a/src/main/java/org/bukkit/entity/Player.java
 +++ b/src/main/java/org/bukkit/entity/Player.java
-@@ -2304,6 +2304,14 @@ public interface Player extends HumanEntity, Conversable, OfflinePlayer, PluginM
+@@ -2316,6 +2316,14 @@ public interface Player extends HumanEntity, Conversable, OfflinePlayer, PluginM
      @ApiStatus.Experimental
      public void showDialog(@NotNull NamespacedKey dialog);
  
@@ -380,7 +380,7 @@ index d707b2bc..52b84378 100644
      // Spigot start
      public class Spigot extends Entity.Spigot {
  
-@@ -2334,6 +2342,58 @@ public interface Player extends HumanEntity, Conversable, OfflinePlayer, PluginM
+@@ -2346,6 +2354,58 @@ public interface Player extends HumanEntity, Conversable, OfflinePlayer, PluginM
          public java.util.Set<Player> getHiddenPlayers() {
              throw new UnsupportedOperationException("Not supported yet.");
          }

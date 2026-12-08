@@ -1,14 +1,14 @@
-From a2cd662d48d967aef14576f4178ace6fe73dcbf5 Mon Sep 17 00:00:00 2001
+From a6cd8e6c2fdeba6c6bbf610fa3e4b860cf12c379 Mon Sep 17 00:00:00 2001
 From: md_5 <git@md-5.net>
 Date: Mon, 25 Feb 2019 19:26:56 +1100
 Subject: [PATCH] Add creative mode NBT permissions
 
 
 diff --git a/src/main/java/net/minecraft/server/level/ServerPlayerGameMode.java b/src/main/java/net/minecraft/server/level/ServerPlayerGameMode.java
-index d12e9f8c9..e3f80d07e 100644
+index 14221ba59..78bb6cd82 100644
 --- a/src/main/java/net/minecraft/server/level/ServerPlayerGameMode.java
 +++ b/src/main/java/net/minecraft/server/level/ServerPlayerGameMode.java
-@@ -255,6 +255,14 @@ public class ServerPlayerGameMode {
+@@ -258,6 +258,14 @@ public class ServerPlayerGameMode {
                      return;
                  }
  
@@ -24,10 +24,10 @@ index d12e9f8c9..e3f80d07e 100644
                      this.player.connection.send(new ClientboundBlockUpdatePacket(pos, this.level.getBlockState(pos)));
                      this.debugLogging(pos, false, sequence, "block action restricted");
 diff --git a/src/main/java/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/src/main/java/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-index 123a05b43..112801434 100644
+index f146b6969..b1987b23e 100644
 --- a/src/main/java/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 +++ b/src/main/java/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-@@ -930,7 +930,7 @@ public class ServerGamePacketListenerImpl extends ServerCommonPacketListenerImpl
+@@ -932,7 +932,7 @@ public class ServerGamePacketListenerImpl extends ServerCommonPacketListenerImpl
                  ItemStack itemstack = blockstate.getCloneItemStack(serverlevel, blockpos, flag);
  
                  if (!itemstack.isEmpty()) {
@@ -37,10 +37,10 @@ index 123a05b43..112801434 100644
                      }
  
 diff --git a/src/main/java/net/minecraft/world/item/BlockItem.java b/src/main/java/net/minecraft/world/item/BlockItem.java
-index dfa16d436..c3d52b1c6 100644
+index c42ba31cb..10cffc334 100644
 --- a/src/main/java/net/minecraft/world/item/BlockItem.java
 +++ b/src/main/java/net/minecraft/world/item/BlockItem.java
-@@ -203,7 +203,7 @@ public class BlockItem extends Item {
+@@ -208,7 +208,7 @@ public class BlockItem extends Item {
                          return false;
                      }
  

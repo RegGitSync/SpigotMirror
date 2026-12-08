@@ -1,4 +1,4 @@
-From 1d4f8a99ab78afac660af724a3c850fc9012a536 Mon Sep 17 00:00:00 2001
+From 7d220ba9966be2b4e9fda6760bbb5d0adc18d39a Mon Sep 17 00:00:00 2001
 From: Minecrell <dev@minecrell.net>
 Date: Sun, 17 Aug 2014 12:42:53 +0200
 Subject: [PATCH] Make debug logging togglable.

@@ -1,14 +1,14 @@
-From 6787f9f006ca8e6ec0f4d2f2ea417442c15a267e Mon Sep 17 00:00:00 2001
+From b24fcab4aab06911348060bfca37ce06d92afe18 Mon Sep 17 00:00:00 2001
 From: David <dmck2b@gmail.com>
 Date: Mon, 21 Apr 2014 12:43:08 +0100
 Subject: [PATCH] Prevent NoClassDefError crash and notify on crash
 
 
 diff --git a/src/main/java/net/minecraft/world/level/Level.java b/src/main/java/net/minecraft/world/level/Level.java
-index c507e3f2b..914f3b3e8 100644
+index 25c27228e..fbe758177 100644
 --- a/src/main/java/net/minecraft/world/level/Level.java
 +++ b/src/main/java/net/minecraft/world/level/Level.java
-@@ -164,6 +164,7 @@ public abstract class Level implements LevelAccessor, AutoCloseable {
+@@ -161,6 +161,7 @@ public abstract class Level implements LevelAccessor, AutoCloseable {
      public final org.spigotmc.SpigotWorldConfig spigotConfig; // Spigot
  
      public final SpigotTimings.WorldTimingsHandler timings; // Spigot
@@ -16,7 +16,7 @@ index c507e3f2b..914f3b3e8 100644
  
      public CraftWorld getWorld() {
          return this.world;
-@@ -338,7 +339,13 @@ public abstract class Level implements LevelAccessor, AutoCloseable {
+@@ -331,7 +332,13 @@ public abstract class Level implements LevelAccessor, AutoCloseable {
                  // CraftBukkit start
                  if (!this.captureBlockStates) { // Don't notify clients or update physics while capturing blockstates
                      // Modularize client and physic updates
@@ -32,10 +32,10 @@ index c507e3f2b..914f3b3e8 100644
                  // CraftBukkit end
  
 diff --git a/src/main/java/net/minecraft/world/level/redstone/NeighborUpdater.java b/src/main/java/net/minecraft/world/level/redstone/NeighborUpdater.java
-index 2d38b6084..3b58cdad3 100644
+index 4977dfb17..110457b2f 100644
 --- a/src/main/java/net/minecraft/world/level/redstone/NeighborUpdater.java
 +++ b/src/main/java/net/minecraft/world/level/redstone/NeighborUpdater.java
-@@ -81,6 +81,10 @@ public interface NeighborUpdater {
+@@ -82,6 +82,10 @@ public interface NeighborUpdater {
              }
              // CraftBukkit end
              state.handleNeighborChanged(level, pos, changedBlock, orientation, movedByPiston);

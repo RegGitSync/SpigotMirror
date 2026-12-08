@@ -1,4 +1,4 @@
-From 3ca763787695abc7dce7594e24210287ece145db Mon Sep 17 00:00:00 2001
+From 2f3d3915c3891f8c6117f91f684590533ddebb34 Mon Sep 17 00:00:00 2001
 From: md_5 <git@md-5.net>
 Date: Tue, 25 Mar 2014 16:10:01 +1100
 Subject: [PATCH] Async Operation Catching
@@ -6,10 +6,10 @@ Subject: [PATCH] Async Operation Catching
 Catch and throw an exception when a potentially unsafe operation occurs on a thread other than the main server thread.
 
 diff --git a/src/main/java/net/minecraft/server/level/ChunkMap.java b/src/main/java/net/minecraft/server/level/ChunkMap.java
-index c3ef89210..cf300bfae 100644
+index e6ace1c7b..b6bc7b22f 100644
 --- a/src/main/java/net/minecraft/server/level/ChunkMap.java
 +++ b/src/main/java/net/minecraft/server/level/ChunkMap.java
-@@ -1284,6 +1284,7 @@ public class ChunkMap extends SimpleRegionStorage implements ChunkHolder.PlayerP
+@@ -1279,6 +1279,7 @@ public class ChunkMap extends SimpleRegionStorage implements ChunkHolder.PlayerP
      }
  
      protected void addEntity(Entity entity) {
@@ -17,7 +17,7 @@ index c3ef89210..cf300bfae 100644
          if (!(entity instanceof EnderDragonPart)) {
              EntityType<?> entitytype = entity.getType();
              int i = entitytype.clientTrackingRange() * 16;
-@@ -1318,6 +1319,7 @@ public class ChunkMap extends SimpleRegionStorage implements ChunkHolder.PlayerP
+@@ -1313,6 +1314,7 @@ public class ChunkMap extends SimpleRegionStorage implements ChunkHolder.PlayerP
      }
  
      protected void removeEntity(Entity entity) {
@@ -25,7 +25,7 @@ index c3ef89210..cf300bfae 100644
          if (entity instanceof ServerPlayer serverplayer) {
              this.updatePlayerStatus(serverplayer, false);
              ObjectIterator objectiterator = this.entityMap.values().iterator();
-@@ -1589,6 +1591,7 @@ public class ChunkMap extends SimpleRegionStorage implements ChunkHolder.PlayerP
+@@ -1593,6 +1595,7 @@ public class ChunkMap extends SimpleRegionStorage implements ChunkHolder.PlayerP
          }
  
          public void removePlayer(ServerPlayer player) {
@@ -33,7 +33,7 @@ index c3ef89210..cf300bfae 100644
              if (this.seenBy.remove(player.connection)) {
                  this.serverEntity.removePairing(player);
                  if (this.seenBy.isEmpty()) {
-@@ -1599,6 +1602,7 @@ public class ChunkMap extends SimpleRegionStorage implements ChunkHolder.PlayerP
+@@ -1603,6 +1606,7 @@ public class ChunkMap extends SimpleRegionStorage implements ChunkHolder.PlayerP
          }
  
          public void updatePlayer(ServerPlayer player) {
@@ -42,7 +42,7 @@ index c3ef89210..cf300bfae 100644
                  Vec3 vec3 = player.position().subtract(this.entity.position());
                  int i = ChunkMap.this.getPlayerViewDistance(player);
 diff --git a/src/main/java/net/minecraft/server/level/DistanceManager.java b/src/main/java/net/minecraft/server/level/DistanceManager.java
-index e8ce8c658..9cde9f572 100644
+index 964a52bba..97de82980 100644
 --- a/src/main/java/net/minecraft/server/level/DistanceManager.java
 +++ b/src/main/java/net/minecraft/server/level/DistanceManager.java
 @@ -66,6 +66,7 @@ public abstract class DistanceManager {
@@ -53,7 +53,7 @@ index e8ce8c658..9cde9f572 100644
          this.naturalSpawnChunkCounter.runAllUpdates();
          this.simulationChunkTracker.runAllUpdates();
          this.playerTicketManager.runAllUpdates();
-@@ -242,6 +243,7 @@ public abstract class DistanceManager {
+@@ -254,6 +255,7 @@ public abstract class DistanceManager {
  
          @Override
          protected void setLevel(long node, int level) {
@@ -62,10 +62,10 @@ index e8ce8c658..9cde9f572 100644
  
              if (level > this.maxDistance) {
 diff --git a/src/main/java/net/minecraft/server/level/ServerLevel.java b/src/main/java/net/minecraft/server/level/ServerLevel.java
-index b27f7d95e..1fa26710d 100644
+index 0bc087601..a7646988a 100644
 --- a/src/main/java/net/minecraft/server/level/ServerLevel.java
 +++ b/src/main/java/net/minecraft/server/level/ServerLevel.java
-@@ -1234,6 +1234,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
+@@ -1232,6 +1232,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
  
      // CraftBukkit start
      private boolean addEntity(Entity entity, CreatureSpawnEvent.SpawnReason spawnReason) {
@@ -73,7 +73,7 @@ index b27f7d95e..1fa26710d 100644
          if (entity.isRemoved()) {
              // ServerLevel.LOGGER.warn("Tried to add entity {} but it was marked as removed already", entity.typeHolder().getRegisteredName()); // CraftBukkit
              return false;
-@@ -2041,6 +2042,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
+@@ -2038,6 +2039,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
  
      @Override
      public LevelEntityGetter<Entity> getEntities() {
@@ -81,7 +81,7 @@ index b27f7d95e..1fa26710d 100644
          return this.entityManager.getEntityGetter();
      }
  
-@@ -2221,6 +2223,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
+@@ -2222,6 +2224,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
          }
  
          public void onTrackingStart(Entity entity) {
@@ -89,7 +89,7 @@ index b27f7d95e..1fa26710d 100644
              ServerLevel.this.getChunkSource().addEntity(entity);
              if (entity instanceof ServerPlayer serverplayer) {
                  ServerLevel.this.players.add(serverplayer);
-@@ -2258,6 +2261,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
+@@ -2259,6 +2262,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
          }
  
          public void onTrackingEnd(Entity entity) {
@@ -98,10 +98,10 @@ index b27f7d95e..1fa26710d 100644
              if (entity instanceof ServerPlayer serverplayer) {
                  ServerLevel.this.players.remove(serverplayer);
 diff --git a/src/main/java/net/minecraft/world/entity/LivingEntity.java b/src/main/java/net/minecraft/world/entity/LivingEntity.java
-index 9dcd459c2..0f30c1ff3 100644
+index 3cf1b1847..992cd8846 100644
 --- a/src/main/java/net/minecraft/world/entity/LivingEntity.java
 +++ b/src/main/java/net/minecraft/world/entity/LivingEntity.java
-@@ -1205,6 +1205,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -1194,6 +1194,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
      }
  
      public boolean addEffect(MobEffectInstance newEffect, @Nullable Entity source, EntityPotionEffectEvent.Cause cause) {
@@ -122,10 +122,10 @@ index 2027352c4..8f86d63d0 100644
          finalizeRecipeLoading();
      }
 diff --git a/src/main/java/net/minecraft/world/level/block/state/BlockBehaviour.java b/src/main/java/net/minecraft/world/level/block/state/BlockBehaviour.java
-index 8cbe3aad7..a538227a2 100644
+index 4b12e674a..3f796e481 100644
 --- a/src/main/java/net/minecraft/world/level/block/state/BlockBehaviour.java
 +++ b/src/main/java/net/minecraft/world/level/block/state/BlockBehaviour.java
-@@ -157,7 +157,9 @@ public abstract class BlockBehaviour implements FeatureElement {
+@@ -161,7 +161,9 @@ public abstract class BlockBehaviour implements FeatureElement {
  
      protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, @Nullable Orientation orientation, boolean movedByPiston) {}
  
@@ -137,10 +137,10 @@ index 8cbe3aad7..a538227a2 100644
      // CraftBukkit start
      protected void onPlace(BlockState blockstate, Level level, BlockPos blockpos, BlockState blockstate1, boolean flag, @Nullable UseOnContext context) {
 diff --git a/src/main/java/org/bukkit/craftbukkit/CraftServer.java b/src/main/java/org/bukkit/craftbukkit/CraftServer.java
-index 86c8f678b..4ae503686 100644
+index 5cb98dd87..ea3a53d83 100644
 --- a/src/main/java/org/bukkit/craftbukkit/CraftServer.java
 +++ b/src/main/java/org/bukkit/craftbukkit/CraftServer.java
-@@ -912,6 +912,7 @@ public final class CraftServer implements Server {
+@@ -916,6 +916,7 @@ public final class CraftServer implements Server {
      public boolean dispatchCommand(CommandSender sender, String commandLine) {
          Preconditions.checkArgument(sender != null, "sender cannot be null");
          Preconditions.checkArgument(commandLine != null, "commandLine cannot be null");
@@ -149,7 +149,7 @@ index 86c8f678b..4ae503686 100644
          if (commandMap.dispatch(sender, commandLine)) {
              return true;
 diff --git a/src/main/java/org/bukkit/craftbukkit/CraftWorld.java b/src/main/java/org/bukkit/craftbukkit/CraftWorld.java
-index 74dfc6b39..449f9ef59 100644
+index 28357504f..a95332105 100644
 --- a/src/main/java/org/bukkit/craftbukkit/CraftWorld.java
 +++ b/src/main/java/org/bukkit/craftbukkit/CraftWorld.java
 @@ -280,6 +280,7 @@ public class CraftWorld extends CraftRegionAccessor implements World {
@@ -213,10 +213,10 @@ index 72dca98d0..390e7c548 100644
          List<Entity> notchEntityList = entity.level().getEntities(entity, entity.getBoundingBox().inflate(x, y, z), Predicates.alwaysTrue());
          List<org.bukkit.entity.Entity> bukkitEntityList = new java.util.ArrayList<org.bukkit.entity.Entity>(notchEntityList.size());
 diff --git a/src/main/java/org/bukkit/craftbukkit/entity/CraftPlayer.java b/src/main/java/org/bukkit/craftbukkit/entity/CraftPlayer.java
-index fa8ea6b6c..6c927065f 100644
+index 20c06a554..f3ed87de5 100644
 --- a/src/main/java/org/bukkit/craftbukkit/entity/CraftPlayer.java
 +++ b/src/main/java/org/bukkit/craftbukkit/entity/CraftPlayer.java
-@@ -506,6 +506,7 @@ public class CraftPlayer extends CraftHumanEntity implements Player {
+@@ -513,6 +513,7 @@ public class CraftPlayer extends CraftHumanEntity implements Player {
  
      @Override
      public void kickPlayer(String message) {

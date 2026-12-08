@@ -1,4 +1,4 @@
-From ce38e33db327ca89419912dd8684d9dd53e22cf3 Mon Sep 17 00:00:00 2001
+From 0b2d9ffe0bbf8d68fa197c51c7f7a41b147f287b Mon Sep 17 00:00:00 2001
 From: md_5 <git@md-5.net>
 Date: Mon, 28 Jul 2014 16:55:51 +1000
 Subject: [PATCH] Allow Attribute Capping.
@@ -6,7 +6,7 @@ Subject: [PATCH] Allow Attribute Capping.
 Apply some sensible defaults and allow server owners to customize the maximum values of selected common attributes.
 
 diff --git a/src/main/java/net/minecraft/world/entity/ai/attributes/Attributes.java b/src/main/java/net/minecraft/world/entity/ai/attributes/Attributes.java
-index d99ca0733..f05906d88 100644
+index 95a165950..37e07215d 100644
 --- a/src/main/java/net/minecraft/world/entity/ai/attributes/Attributes.java
 +++ b/src/main/java/net/minecraft/world/entity/ai/attributes/Attributes.java
 @@ -12,7 +12,7 @@ public class Attributes {

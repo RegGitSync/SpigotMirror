@@ -1,14 +1,14 @@
-From 1aced1044467e37013ff575740ec0a14491c17ae Mon Sep 17 00:00:00 2001
+From e716d856da796828270970e88c07d7aa8da73660 Mon Sep 17 00:00:00 2001
 From: Jonas Konrad <me@yawk.at>
 Date: Tue, 22 Jul 2014 15:59:01 +0200
 Subject: [PATCH] Make "moved too quickly" limit configurable
 
 
 diff --git a/src/main/java/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/src/main/java/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-index 8b9ce1a9f..123a05b43 100644
+index 5877b06ea..f146b6969 100644
 --- a/src/main/java/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 +++ b/src/main/java/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-@@ -608,7 +608,7 @@ public class ServerGamePacketListenerImpl extends ServerCommonPacketListenerImpl
+@@ -610,7 +610,7 @@ public class ServerGamePacketListenerImpl extends ServerCommonPacketListenerImpl
                  }
                  speed *= 2f; // TODO: Get the speed of the vehicle instead of the player
  
@@ -21,10 +21,10 @@ index 8b9ce1a9f..123a05b43 100644
                      if (this.shouldCheckPlayerMovement(flag2)) {
                          float f4 = flag2 ? 300.0F : 100.0F;
  
--                        if (d13 - d12 > Math.max(f4, Math.pow((double) (10.0F * (float) i * speed), 2))) {
-+                        if (d13 - d12 > Math.max(f4, Math.pow((double) (org.spigotmc.SpigotConfig.movedTooQuicklyMultiplier * (float) i * speed), 2))) {
+-                        if (d10 - d9 > Math.max(f4, Math.pow((double) (10.0F * (float) i * speed), 2))) {
++                        if (d10 - d9 > Math.max(f4, Math.pow((double) (org.spigotmc.SpigotConfig.movedTooQuicklyMultiplier * (float) i * speed), 2))) {
                          // CraftBukkit end
-                             ServerGamePacketListenerImpl.LOGGER.warn("{} moved too quickly! {},{},{}", new Object[]{this.player.getPlainTextName(), d9, d10, d11});
+                             ServerGamePacketListenerImpl.LOGGER.warn("{} moved too quickly! {},{},{}", new Object[]{this.player.getPlainTextName(), d6, d7, d8});
                              this.teleport(this.player.getX(), this.player.getY(), this.player.getZ(), this.player.getYRot(), this.player.getXRot());
 diff --git a/src/main/java/org/spigotmc/SpigotConfig.java b/src/main/java/org/spigotmc/SpigotConfig.java
 index 37bb28c98..f276966f8 100644

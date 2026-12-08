@@ -1,14 +1,14 @@
-From 96ad8678901af3334ff492a6cceaf05a719e4b35 Mon Sep 17 00:00:00 2001
+From 6a26ad85c626afbdfa8e0e987be8647dad02bbd5 Mon Sep 17 00:00:00 2001
 From: md_5 <git@md-5.net>
 Date: Sun, 13 Apr 2014 09:00:59 +1000
 Subject: [PATCH] Print Stack on InternalException
 
 
 diff --git a/src/main/java/net/minecraft/network/Connection.java b/src/main/java/net/minecraft/network/Connection.java
-index 4fbb55691..bc71bdbe5 100644
+index f1b406035..c6c15a148 100644
 --- a/src/main/java/net/minecraft/network/Connection.java
 +++ b/src/main/java/net/minecraft/network/Connection.java
-@@ -154,6 +154,7 @@ public class Connection extends SimpleChannelInboundHandler<Packet<?>> {
+@@ -181,6 +181,7 @@ public class Connection extends SimpleChannelInboundHandler<Packet<?>> {
  
              }
          }

@@ -1,4 +1,4 @@
-From 3c011cd2d01523d1f5c14b45a709a8da3229309c Mon Sep 17 00:00:00 2001
+From 0ccc5d151749c27ad70c01b197b35fb65a3cc2aa Mon Sep 17 00:00:00 2001
 From: Aikar <aikar@aikar.co>
 Date: Sat, 2 Nov 2024 18:16:11 +1100
 Subject: [PATCH] Entity Activation Range
@@ -9,10 +9,10 @@ This will drastically cut down on tick timings for entities that are not in rang
 This change can have dramatic impact on gameplay if configured too low. Balance according to your servers desired gameplay.
 
 diff --git a/src/main/java/net/minecraft/server/level/ServerLevel.java b/src/main/java/net/minecraft/server/level/ServerLevel.java
-index 45fe1edd6..acd2b8e84 100644
+index 1d4026f1f..f900c1e58 100644
 --- a/src/main/java/net/minecraft/server/level/ServerLevel.java
 +++ b/src/main/java/net/minecraft/server/level/ServerLevel.java
-@@ -530,6 +530,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
+@@ -526,6 +526,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
                  profilerfiller.pop();
              }
  
@@ -20,7 +20,7 @@ index 45fe1edd6..acd2b8e84 100644
              timings.entityTick.startTiming(); // Spigot
              this.entityTickList.forEach((entity) -> {
                  if (!entity.isRemoved()) {
-@@ -1011,6 +1012,13 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
+@@ -1009,6 +1010,13 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
      }
  
      public void tickNonPassenger(Entity entity) {
@@ -35,7 +35,7 @@ index 45fe1edd6..acd2b8e84 100644
          ProfilerFiller profilerfiller = Profiler.get();
          Holder holder = entity.typeHolder();
 diff --git a/src/main/java/net/minecraft/world/entity/AgeableMob.java b/src/main/java/net/minecraft/world/entity/AgeableMob.java
-index dfba0afe4..e825c2002 100644
+index a25e64e11..1bfc64b9c 100644
 --- a/src/main/java/net/minecraft/world/entity/AgeableMob.java
 +++ b/src/main/java/net/minecraft/world/entity/AgeableMob.java
 @@ -45,6 +45,31 @@ public abstract class AgeableMob extends PathfinderMob {
@@ -71,10 +71,10 @@ index dfba0afe4..e825c2002 100644
      public @Nullable SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, EntitySpawnReason spawnReason, @Nullable SpawnGroupData groupData) {
          if (groupData == null) {
 diff --git a/src/main/java/net/minecraft/world/entity/AreaEffectCloud.java b/src/main/java/net/minecraft/world/entity/AreaEffectCloud.java
-index 4956945e4..aa13bc9c7 100644
+index dc8ebdb10..cb8f3396f 100644
 --- a/src/main/java/net/minecraft/world/entity/AreaEffectCloud.java
 +++ b/src/main/java/net/minecraft/world/entity/AreaEffectCloud.java
-@@ -162,6 +162,18 @@ public class AreaEffectCloud extends Entity implements TraceableEntity {
+@@ -165,6 +165,18 @@ public class AreaEffectCloud extends Entity implements TraceableEntity {
          this.duration = duration;
      }
  
@@ -94,10 +94,10 @@ index 4956945e4..aa13bc9c7 100644
      public void tick() {
          super.tick();
 diff --git a/src/main/java/net/minecraft/world/entity/Entity.java b/src/main/java/net/minecraft/world/entity/Entity.java
-index 736824c30..1a0a92ef7 100644
+index 0a8f38b6f..6b6aba132 100644
 --- a/src/main/java/net/minecraft/world/entity/Entity.java
 +++ b/src/main/java/net/minecraft/world/entity/Entity.java
-@@ -379,6 +379,12 @@ public abstract class Entity implements Nameable, EntityAccess, ScoreHolder, Syn
+@@ -375,6 +375,12 @@ public abstract class Entity implements Nameable, EntityAccess, ScoreHolder, Syn
      // Main use case currently is for SPIGOT-7487, preventing dropping of leash when leash is removed
      public boolean pluginRemoved = false;
      public CustomTimingsHandler tickTimer = org.bukkit.craftbukkit.SpigotTimings.getEntityTimings(this); // Spigot
@@ -110,7 +110,7 @@ index 736824c30..1a0a92ef7 100644
  
      public float getBukkitYaw() {
          return this.yRot;
-@@ -419,6 +425,13 @@ public abstract class Entity implements Nameable, EntityAccess, ScoreHolder, Syn
+@@ -415,6 +421,13 @@ public abstract class Entity implements Nameable, EntityAccess, ScoreHolder, Syn
          this.position = Vec3.ZERO;
          this.blockPosition = BlockPos.ZERO;
          this.chunkPosition = ChunkPos.ZERO;
@@ -125,10 +125,10 @@ index 736824c30..1a0a92ef7 100644
  
          synchedentitydata_builder.define(Entity.DATA_SHARED_FLAGS_ID, (byte) 0);
 diff --git a/src/main/java/net/minecraft/world/entity/LivingEntity.java b/src/main/java/net/minecraft/world/entity/LivingEntity.java
-index 5cdb06379..036bfc9da 100644
+index 16a411266..6fcca0d35 100644
 --- a/src/main/java/net/minecraft/world/entity/LivingEntity.java
 +++ b/src/main/java/net/minecraft/world/entity/LivingEntity.java
-@@ -320,6 +320,13 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -318,6 +318,13 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
          return getYHeadRot();
      }
      // CraftBukkit end
@@ -176,10 +176,10 @@ index 10e1c4000..02c7de688 100644
      public BlockPos getBlockPosBelowThatAffectsMyMovement() {
          return this.getOnPos(0.999999F);
 diff --git a/src/main/java/net/minecraft/world/entity/npc/villager/Villager.java b/src/main/java/net/minecraft/world/entity/npc/villager/Villager.java
-index 799322b23..04f33e885 100644
+index 84ae5599c..5362c1381 100644
 --- a/src/main/java/net/minecraft/world/entity/npc/villager/Villager.java
 +++ b/src/main/java/net/minecraft/world/entity/npc/villager/Villager.java
-@@ -219,6 +219,17 @@ public class Villager extends AbstractVillager implements VillagerDataHolder, Re
+@@ -218,6 +218,17 @@ public class Villager extends AbstractVillager implements VillagerDataHolder, Re
          return Mob.createMobAttributes().add(Attributes.MOVEMENT_SPEED, 0.5D);
      }
  
@@ -198,7 +198,7 @@ index 799322b23..04f33e885 100644
      protected void customServerAiStep(ServerLevel level) {
          ProfilerFiller profilerfiller = Profiler.get();
 diff --git a/src/main/java/net/minecraft/world/entity/projectile/FireworkRocketEntity.java b/src/main/java/net/minecraft/world/entity/projectile/FireworkRocketEntity.java
-index bf234ab50..7e088bb81 100644
+index d8da0b3fb..305125aa5 100644
 --- a/src/main/java/net/minecraft/world/entity/projectile/FireworkRocketEntity.java
 +++ b/src/main/java/net/minecraft/world/entity/projectile/FireworkRocketEntity.java
 @@ -96,6 +96,28 @@ public class FireworkRocketEntity extends Projectile implements ItemSupplier {
@@ -231,10 +231,10 @@ index bf234ab50..7e088bb81 100644
      protected void defineSynchedData(SynchedEntityData.Builder entityData) {
          entityData.define(FireworkRocketEntity.DATA_ID_FIREWORKS_ITEM, getDefaultItem());
 diff --git a/src/main/java/net/minecraft/world/entity/projectile/arrow/AbstractArrow.java b/src/main/java/net/minecraft/world/entity/projectile/arrow/AbstractArrow.java
-index af459e463..cd9061527 100644
+index b879b6207..d2691ce29 100644
 --- a/src/main/java/net/minecraft/world/entity/projectile/arrow/AbstractArrow.java
 +++ b/src/main/java/net/minecraft/world/entity/projectile/arrow/AbstractArrow.java
-@@ -87,6 +87,18 @@ public abstract class AbstractArrow extends Projectile {
+@@ -86,6 +86,18 @@ public abstract class AbstractArrow extends Projectile {
      public ItemStack pickupItemStack;
      public @Nullable ItemStack firedFromWeapon;
  
@@ -269,7 +269,7 @@ index 52f54c2e0..56b644e27 100644
      public static final HashMap<String, CustomTimingsHandler> pluginTaskTimingMap = new HashMap<String, CustomTimingsHandler>();
 diff --git a/src/main/java/org/spigotmc/ActivationRange.java b/src/main/java/org/spigotmc/ActivationRange.java
 new file mode 100644
-index 000000000..1ba7f2599
+index 000000000..7ae0ca6a5
 --- /dev/null
 +++ b/src/main/java/org/spigotmc/ActivationRange.java
 @@ -0,0 +1,268 @@
@@ -449,7 +449,7 @@ index 000000000..1ba7f2599
 +    public static boolean checkEntityImmunities(Entity entity)
 +    {
 +        // quick checks.
-+        if ( entity.wasTouchingWater || entity.getRemainingFireTicks() > 0 )
++        if ( entity.isInWater() || entity.getRemainingFireTicks() > 0 )
 +        {
 +            return true;
 +        }

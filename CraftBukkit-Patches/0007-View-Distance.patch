@@ -1,4 +1,4 @@
-From de9bb04bddc4e5abe8ffcdc82c9729eb7772ac0e Mon Sep 17 00:00:00 2001
+From 55536d49441a7be4cca21a859d03e63e44f054f5 Mon Sep 17 00:00:00 2001
 From: md_5 <git@md-5.net>
 Date: Sat, 23 Mar 2013 09:52:41 +1100
 Subject: [PATCH] View Distance
@@ -6,25 +6,25 @@ Subject: [PATCH] View Distance
 This commit allows the user to select per world view distances.
 
 diff --git a/src/main/java/net/minecraft/server/level/ServerLevel.java b/src/main/java/net/minecraft/server/level/ServerLevel.java
-index 1fa26710d..edc7bbf48 100644
+index a7646988a..b1702d9b5 100644
 --- a/src/main/java/net/minecraft/server/level/ServerLevel.java
 +++ b/src/main/java/net/minecraft/server/level/ServerLevel.java
 @@ -356,8 +356,8 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
  
          this.entityManager = new PersistentEntitySectionManager<Entity>(Entity.class, new ServerLevel.EntityCallbacks(), entitypersistentstorage);
          StructureTemplateManager structuretemplatemanager = server.getStructureTemplateManager();
--        int j = server.getPlayerList().getViewDistance();
--        int k = server.getPlayerList().getSimulationDistance();
-+        int j = this.spigotConfig.viewDistance; // Spigot
-+        int k = this.spigotConfig.simulationDistance; // Spigot
+-        int i = server.getPlayerList().getViewDistance();
+-        int j = server.getPlayerList().getSimulationDistance();
++        int i = this.spigotConfig.viewDistance; // Spigot
++        int j = this.spigotConfig.simulationDistance; // Spigot
          PersistentEntitySectionManager persistententitysectionmanager = this.entityManager;
  
          Objects.requireNonNull(this.entityManager);
 diff --git a/src/main/java/net/minecraft/server/players/PlayerList.java b/src/main/java/net/minecraft/server/players/PlayerList.java
-index d27ebe377..9a9d0b766 100644
+index 43cc496be..0235e8292 100644
 --- a/src/main/java/net/minecraft/server/players/PlayerList.java
 +++ b/src/main/java/net/minecraft/server/players/PlayerList.java
-@@ -199,7 +199,8 @@ public abstract class PlayerList {
+@@ -198,7 +198,8 @@ public abstract class PlayerList {
          boolean flag1 = (Boolean) gamerules.get(GameRules.REDUCED_DEBUG_INFO);
          boolean flag2 = (Boolean) gamerules.get(GameRules.LIMITED_CRAFTING);
  
@@ -34,7 +34,7 @@ index d27ebe377..9a9d0b766 100644
          player.getBukkitEntity().sendSupportedChannels(); // CraftBukkit
          servergamepacketlistenerimpl.send(new ClientboundChangeDifficultyPacket(leveldata.getDifficulty(), leveldata.isDifficultyLocked()));
          servergamepacketlistenerimpl.send(new ClientboundPlayerAbilitiesPacket(player.getAbilities()));
-@@ -617,6 +618,8 @@ public abstract class PlayerList {
+@@ -616,6 +617,8 @@ public abstract class PlayerList {
          LevelData leveldata = serverlevel1.getLevelData();
  
          serverplayer1.connection.send(new ClientboundRespawnPacket(serverplayer1.createCommonSpawnInfo(serverlevel1), b0));

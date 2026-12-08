@@ -1,4 +1,4 @@
-From 1c315dd425601a2080f73742650a19f1677889cc Mon Sep 17 00:00:00 2001
+From 70398d7e70de10da35da8a619d820a6ae7f27c79 Mon Sep 17 00:00:00 2001
 From: Dmck2b <dmck2b+github@gmail.com>
 Date: Mon, 20 Jan 2014 20:18:23 +0000
 Subject: [PATCH] Allow toggling of ZombiePigmen spawning in portal blocks

@@ -1,14 +1,14 @@
-From 15ec70354cccc04a6ef50950dd0e9061f4ddecea Mon Sep 17 00:00:00 2001
+From 4ae56ef6cd4fc9435d1287700533f10d82e83a60 Mon Sep 17 00:00:00 2001
 From: md_5 <git@md-5.net>
 Date: Sat, 8 Feb 2014 08:13:40 +0000
 Subject: [PATCH] Spam Filter Exclusions
 
 
 diff --git a/src/main/java/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/src/main/java/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-index 285066277..bdfac636a 100644
+index 8a2659216..397625f91 100644
 --- a/src/main/java/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 +++ b/src/main/java/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-@@ -2205,7 +2205,7 @@ public class ServerGamePacketListenerImpl extends ServerCommonPacketListenerImpl
+@@ -2210,7 +2210,7 @@ public class ServerGamePacketListenerImpl extends ServerCommonPacketListenerImpl
              }
              // CraftBukkit end
              this.performUnsignedChatCommand(packet.command());
@@ -17,7 +17,7 @@ index 285066277..bdfac636a 100644
          }, true); // CraftBukkit - sync commands
      }
  
-@@ -2244,7 +2244,7 @@ public class ServerGamePacketListenerImpl extends ServerCommonPacketListenerImpl
+@@ -2249,7 +2249,7 @@ public class ServerGamePacketListenerImpl extends ServerCommonPacketListenerImpl
                  }
                  // CraftBukkit end
                  this.performSignedChatCommand(packet, (LastSeenMessages) optional.get());
@@ -26,7 +26,7 @@ index 285066277..bdfac636a 100644
              }, true); // CraftBukkit - sync commands
          }
      }
-@@ -2531,11 +2531,20 @@ public class ServerGamePacketListenerImpl extends ServerCommonPacketListenerImpl
+@@ -2532,11 +2532,20 @@ public class ServerGamePacketListenerImpl extends ServerCommonPacketListenerImpl
          }
          // this.server.getPlayerList().broadcastChatMessage(message, this.player, ChatType.bind(ChatType.CHAT, (Entity) this.player));
          // CraftBukkit end
@@ -49,7 +49,7 @@ index 285066277..bdfac636a 100644
          // throttler.increment();
          if (!throttler.isIncrementAndUnderThreshold() && !this.server.getPlayerList().isOp(this.player.nameAndId()) && !this.server.isSingleplayerOwner(this.player.nameAndId())) {
              // CraftBukkit end
-@@ -2544,12 +2553,14 @@ public class ServerGamePacketListenerImpl extends ServerCommonPacketListenerImpl
+@@ -2545,12 +2554,14 @@ public class ServerGamePacketListenerImpl extends ServerCommonPacketListenerImpl
  
      }
  

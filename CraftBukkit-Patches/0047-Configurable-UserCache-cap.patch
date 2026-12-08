@@ -1,14 +1,14 @@
-From fd5fcc0406867b14ac62e31f9554892f49489226 Mon Sep 17 00:00:00 2001
+From a4170e706962f2b142e74ae994e1126dc61699af Mon Sep 17 00:00:00 2001
 From: drXor <mcyoungsota@gmail.com>
 Date: Fri, 25 Apr 2014 18:17:30 -0400
 Subject: [PATCH] Configurable UserCache cap
 
 
 diff --git a/src/main/java/net/minecraft/server/players/CachedUserNameToIdResolver.java b/src/main/java/net/minecraft/server/players/CachedUserNameToIdResolver.java
-index 6385d83d5..851d726ed 100644
+index 03b7f7d72..2232b5b43 100644
 --- a/src/main/java/net/minecraft/server/players/CachedUserNameToIdResolver.java
 +++ b/src/main/java/net/minecraft/server/players/CachedUserNameToIdResolver.java
-@@ -188,7 +188,7 @@ public class CachedUserNameToIdResolver implements UserNameToIdResolver {
+@@ -189,7 +189,7 @@ public class CachedUserNameToIdResolver implements UserNameToIdResolver {
          JsonArray jsonarray = new JsonArray();
          DateFormat dateformat = createDateFormat();
  

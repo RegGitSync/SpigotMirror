@@ -1,4 +1,4 @@
-From 2c5e156db224ecce6961bafdca242b474bd088de Mon Sep 17 00:00:00 2001
+From 233a259b418b865658924e740404e6db4e5d6358 Mon Sep 17 00:00:00 2001
 From: md_5 <git@md-5.net>
 Date: Sat, 12 Apr 2014 21:23:58 +1000
 Subject: [PATCH] BungeeCord Support
@@ -7,11 +7,11 @@ Subject: [PATCH] BungeeCord Support
 * Treats Bungee as Online Mode.
 
 diff --git a/src/main/java/net/minecraft/network/Connection.java b/src/main/java/net/minecraft/network/Connection.java
-index 0cf90f969..4fbb55691 100644
+index 087ccf4f9..f1b406035 100644
 --- a/src/main/java/net/minecraft/network/Connection.java
 +++ b/src/main/java/net/minecraft/network/Connection.java
-@@ -75,6 +75,10 @@ public class Connection extends SimpleChannelInboundHandler<Packet<?>> {
-     private final Queue<Consumer<Connection>> pendingActions = Queues.newConcurrentLinkedQueue();
+@@ -76,6 +76,10 @@ public class Connection extends SimpleChannelInboundHandler<Packet<?>> {
+     private final Queue<Consumer<Connection>> pendingActions;
      public Channel channel;
      public SocketAddress address;
 +    // Spigot Start
@@ -22,24 +22,24 @@ index 0cf90f969..4fbb55691 100644
      private volatile @Nullable PacketListener packetListener;
      private @Nullable DisconnectionDetails disconnectionDetails;
 diff --git a/src/main/java/net/minecraft/network/protocol/handshake/ClientIntentionPacket.java b/src/main/java/net/minecraft/network/protocol/handshake/ClientIntentionPacket.java
-index 13e5d1359..740518502 100644
+index 2a413a905..f0205f008 100644
 --- a/src/main/java/net/minecraft/network/protocol/handshake/ClientIntentionPacket.java
 +++ b/src/main/java/net/minecraft/network/protocol/handshake/ClientIntentionPacket.java
-@@ -12,7 +12,8 @@ public record ClientIntentionPacket(int protocolVersion, String hostName, int po
-     private static final int MAX_HOST_LENGTH = 255;
+@@ -10,7 +10,8 @@ import net.minecraft.network.protocol.PacketType;
+ public record ClientIntentionPacket(int protocolVersion, String hostName, int port, ClientIntent intention) implements Packet<ServerHandshakePacketListener> {
  
-     private ClientIntentionPacket(FriendlyByteBuf input) {
--        this(input.readVarInt(), input.readUtf(255), input.readUnsignedShort(), ClientIntent.byId(input.readVarInt()));
-+        // Spigot - increase max hostName length
-+        this(input.readVarInt(), input.readUtf(Short.MAX_VALUE), input.readUnsignedShort(), ClientIntent.byId(input.readVarInt()));
-     }
+     private static final int MAX_HOST_LENGTH = 1024;
+-    public static final StreamCodec<FriendlyByteBuf, ClientIntentionPacket> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, ClientIntentionPacket::protocolVersion, ByteBufCodecs.stringUtf8(1024), ClientIntentionPacket::hostName, ByteBufCodecs.UNSIGNED_SHORT, ClientIntentionPacket::port, ClientIntent.STREAM_CODEC, ClientIntentionPacket::intention, ClientIntentionPacket::new);
++    // Spigot - increase max hostName length
++    public static final StreamCodec<FriendlyByteBuf, ClientIntentionPacket> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, ClientIntentionPacket::protocolVersion, ByteBufCodecs.stringUtf8(Short.MAX_VALUE), ClientIntentionPacket::hostName, ByteBufCodecs.UNSIGNED_SHORT, ClientIntentionPacket::port, ClientIntent.STREAM_CODEC, ClientIntentionPacket::intention, ClientIntentionPacket::new);
  
-     private void write(FriendlyByteBuf output) {
+     @Override
+     public PacketType<ClientIntentionPacket> type() {
 diff --git a/src/main/java/net/minecraft/server/dedicated/DedicatedServer.java b/src/main/java/net/minecraft/server/dedicated/DedicatedServer.java
-index 78530a0e8..9959efd62 100644
+index 11f7233d7..8c7a1e104 100644
 --- a/src/main/java/net/minecraft/server/dedicated/DedicatedServer.java
 +++ b/src/main/java/net/minecraft/server/dedicated/DedicatedServer.java
-@@ -304,7 +304,14 @@ public class DedicatedServer extends MinecraftServer implements ServerInterface
+@@ -306,7 +306,14 @@ public class DedicatedServer extends MinecraftServer implements ServerInterface
          if (!this.usesAuthentication()) {
              DedicatedServer.LOGGER.warn("**** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!");
              DedicatedServer.LOGGER.warn("The server will make no attempt to authenticate usernames. Beware.");
@@ -56,10 +56,10 @@ index 78530a0e8..9959efd62 100644
          }
  
 diff --git a/src/main/java/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/src/main/java/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-index d4631c758..285066277 100644
+index 4dec89744..8a2659216 100644
 --- a/src/main/java/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 +++ b/src/main/java/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-@@ -2422,7 +2422,7 @@ public class ServerGamePacketListenerImpl extends ServerCommonPacketListenerImpl
+@@ -2423,7 +2423,7 @@ public class ServerGamePacketListenerImpl extends ServerCommonPacketListenerImpl
  
                          String message = String.format(queueEvent.getFormat(), queueEvent.getPlayer().getDisplayName(), queueEvent.getMessage());
                          if (((LazyPlayerSet) queueEvent.getRecipients()).isLazy()) {
@@ -68,7 +68,7 @@ index d4631c758..285066277 100644
                                  ServerGamePacketListenerImpl.this.server.getPlayerList().broadcastChatMessage(original, ServerGamePacketListenerImpl.this.player, ChatType.bind(ChatType.CHAT, (Entity) ServerGamePacketListenerImpl.this.player));
                                  return null;
                              }
-@@ -2458,7 +2458,7 @@ public class ServerGamePacketListenerImpl extends ServerCommonPacketListenerImpl
+@@ -2459,7 +2459,7 @@ public class ServerGamePacketListenerImpl extends ServerCommonPacketListenerImpl
  
                  s = String.format(event.getFormat(), event.getPlayer().getDisplayName(), event.getMessage());
                  if (((LazyPlayerSet) event.getRecipients()).isLazy()) {
@@ -77,7 +77,7 @@ index d4631c758..285066277 100644
                          ServerGamePacketListenerImpl.this.server.getPlayerList().broadcastChatMessage(original, ServerGamePacketListenerImpl.this.player, ChatType.bind(ChatType.CHAT, (Entity) ServerGamePacketListenerImpl.this.player));
                          return;
                      }
-@@ -2715,6 +2715,13 @@ public class ServerGamePacketListenerImpl extends ServerCommonPacketListenerImpl
+@@ -2716,6 +2716,13 @@ public class ServerGamePacketListenerImpl extends ServerCommonPacketListenerImpl
          return this.connection.getRemoteAddress();
      }
  
@@ -92,10 +92,10 @@ index d4631c758..285066277 100644
          this.waitingForSwitchToConfig = true;
          this.removePlayerFromWorld();
 diff --git a/src/main/java/net/minecraft/server/network/ServerHandshakePacketListenerImpl.java b/src/main/java/net/minecraft/server/network/ServerHandshakePacketListenerImpl.java
-index ab3ceca32..1d3b357c9 100644
+index 3d6689ee5..4bc0ad8ba 100644
 --- a/src/main/java/net/minecraft/server/network/ServerHandshakePacketListenerImpl.java
 +++ b/src/main/java/net/minecraft/server/network/ServerHandshakePacketListenerImpl.java
-@@ -19,6 +19,11 @@ import java.util.HashMap;
+@@ -20,6 +20,11 @@ import java.util.HashMap;
  
  public class ServerHandshakePacketListenerImpl implements ServerHandshakePacketListener {
  
@@ -107,7 +107,7 @@ index ab3ceca32..1d3b357c9 100644
      // CraftBukkit start - add fields
      private static final HashMap<InetAddress, Long> throttleTracker = new HashMap<InetAddress, Long>();
      private static int throttleCounter = 0;
-@@ -115,6 +120,31 @@ public class ServerHandshakePacketListenerImpl implements ServerHandshakePacketL
+@@ -123,6 +128,31 @@ public class ServerHandshakePacketListenerImpl implements ServerHandshakePacketL
              this.connection.disconnect(component);
          } else {
              this.connection.setupInboundProtocol(LoginProtocols.SERVERBOUND, new ServerLoginPacketListenerImpl(this.server, this.connection, transfer));
@@ -140,10 +140,10 @@ index ab3ceca32..1d3b357c9 100644
  
      }
 diff --git a/src/main/java/net/minecraft/server/network/ServerLoginPacketListenerImpl.java b/src/main/java/net/minecraft/server/network/ServerLoginPacketListenerImpl.java
-index 60d0f1fac..628e7a2c6 100644
+index 292b2a803..19ccf6782 100644
 --- a/src/main/java/net/minecraft/server/network/ServerLoginPacketListenerImpl.java
 +++ b/src/main/java/net/minecraft/server/network/ServerLoginPacketListenerImpl.java
-@@ -184,7 +184,7 @@ public class ServerLoginPacketListenerImpl implements ServerLoginPacketListener,
+@@ -211,7 +211,7 @@ public class ServerLoginPacketListenerImpl implements ServerLoginPacketListener,
                      @Override
                      public void run() {
                          try {
@@ -152,25 +152,25 @@ index 60d0f1fac..628e7a2c6 100644
  
                              ServerLoginPacketListenerImpl.this.callPlayerPreLoginEvents(gameprofile);
                              ServerLoginPacketListenerImpl.LOGGER.info("UUID of player {} is {}", gameprofile.name(), gameprofile.id());
-@@ -302,7 +302,7 @@ public class ServerLoginPacketListenerImpl implements ServerLoginPacketListener,
-                         ServerLoginPacketListenerImpl.this.startClientVerification(gameprofile);
+@@ -332,7 +332,7 @@ public class ServerLoginPacketListenerImpl implements ServerLoginPacketListener,
+                         ServerLoginPacketListenerImpl.this.applyConnectionEncryption(gameprofile, sessionkeys);
                      } else if (ServerLoginPacketListenerImpl.this.server.isSingleplayer()) {
                          ServerLoginPacketListenerImpl.LOGGER.warn("Failed to verify username but will let them in anyway!");
--                        ServerLoginPacketListenerImpl.this.startClientVerification(UUIDUtil.createOfflineProfile(s1));
-+                        ServerLoginPacketListenerImpl.this.startClientVerification(ServerLoginPacketListenerImpl.this.createOfflineProfile(s1)); // Spigot
+-                        ServerLoginPacketListenerImpl.this.applyConnectionEncryption(UUIDUtil.createOfflineProfile(s), sessionkeys);
++                        ServerLoginPacketListenerImpl.this.applyConnectionEncryption(ServerLoginPacketListenerImpl.this.createOfflineProfile(s), sessionkeys); // Spigot
                      } else {
                          ServerLoginPacketListenerImpl.this.disconnect(Component.translatable("multiplayer.disconnect.unverified_username"));
-                         ServerLoginPacketListenerImpl.LOGGER.error("Username '{}' tried to join with an invalid session", s1);
-@@ -310,7 +310,7 @@ public class ServerLoginPacketListenerImpl implements ServerLoginPacketListener,
+                         ServerLoginPacketListenerImpl.LOGGER.error("Username '{}' tried to join with an invalid session", s);
+@@ -340,7 +340,7 @@ public class ServerLoginPacketListenerImpl implements ServerLoginPacketListener,
                  } catch (AuthenticationUnavailableException authenticationunavailableexception) {
                      if (ServerLoginPacketListenerImpl.this.server.isSingleplayer()) {
                          ServerLoginPacketListenerImpl.LOGGER.warn("Authentication servers are down but will let them in anyway!");
--                        ServerLoginPacketListenerImpl.this.startClientVerification(UUIDUtil.createOfflineProfile(s1));
-+                        ServerLoginPacketListenerImpl.this.startClientVerification(ServerLoginPacketListenerImpl.this.createOfflineProfile(s1)); // Spigot
+-                        ServerLoginPacketListenerImpl.this.applyConnectionEncryption(UUIDUtil.createOfflineProfile(s), sessionkeys);
++                        ServerLoginPacketListenerImpl.this.applyConnectionEncryption(ServerLoginPacketListenerImpl.this.createOfflineProfile(s), sessionkeys); // Spigot
                      } else {
                          ServerLoginPacketListenerImpl.this.disconnect(Component.translatable("multiplayer.disconnect.authservers_down"));
                          ServerLoginPacketListenerImpl.LOGGER.error("Couldn't verify username because servers are unavailable");
-@@ -415,6 +415,32 @@ public class ServerLoginPacketListenerImpl implements ServerLoginPacketListener,
+@@ -489,6 +489,32 @@ public class ServerLoginPacketListenerImpl implements ServerLoginPacketListener,
          this.disconnect(ServerCommonPacketListenerImpl.DISCONNECT_UNEXPECTED_QUERY);
      }
  
@@ -202,12 +202,12 @@ index 60d0f1fac..628e7a2c6 100644
 +
      private static enum State {
  
-         HELLO, KEY, AUTHENTICATING, NEGOTIATING, VERIFYING, WAITING_FOR_DUPE_DISCONNECT, PROTOCOL_SWITCHING, ACCEPTED, WAITING_FOR_COOKIES, DISCONNECTED; // CraftBukkit
+         HELLO, KEY, AUTHENTICATING, APPLYING_ENCRYPTION, NEGOTIATING, VERIFYING, WAITING_FOR_DUPE_DISCONNECT, PROTOCOL_SWITCHING, ACCEPTED, WAITING_FOR_COOKIES, DISCONNECTED; // CraftBukkit
 diff --git a/src/main/java/net/minecraft/server/players/OldUsersConverter.java b/src/main/java/net/minecraft/server/players/OldUsersConverter.java
-index 2ac1e208f..22f5279a0 100644
+index 0b62a4ec4..e27c61272 100644
 --- a/src/main/java/net/minecraft/server/players/OldUsersConverter.java
 +++ b/src/main/java/net/minecraft/server/players/OldUsersConverter.java
-@@ -65,7 +65,7 @@ public class OldUsersConverter {
+@@ -64,7 +64,7 @@ public class OldUsersConverter {
              return new String[i];
          });
  
@@ -217,10 +217,10 @@ index 2ac1e208f..22f5279a0 100644
          } else {
              for (String s : astring) {
 diff --git a/src/main/java/net/minecraft/server/players/PlayerList.java b/src/main/java/net/minecraft/server/players/PlayerList.java
-index 1ef98c69d..ccc0593bb 100644
+index 290073379..bb2b5e654 100644
 --- a/src/main/java/net/minecraft/server/players/PlayerList.java
 +++ b/src/main/java/net/minecraft/server/players/PlayerList.java
-@@ -485,7 +485,7 @@ public abstract class PlayerList {
+@@ -484,7 +484,7 @@ public abstract class PlayerList {
          ServerPlayer entity = new ServerPlayer(this.server, this.server.getLevel(Level.OVERWORLD), gameprofile, ClientInformation.createDefault());
          entity.transferCookieConnection = serverloginpacketlistenerimpl;
          org.bukkit.entity.Player player = entity.getBukkitEntity();
@@ -230,10 +230,10 @@ index 1ef98c69d..ccc0593bb 100644
          if (this.bans.isBanned(nameAndId)) {
              UserBanListEntry userbanlistentry = (UserBanListEntry) this.bans.get(nameAndId);
 diff --git a/src/main/java/org/bukkit/craftbukkit/CraftServer.java b/src/main/java/org/bukkit/craftbukkit/CraftServer.java
-index 66f72655c..8f5b55d20 100644
+index e75b0e129..28cae945b 100644
 --- a/src/main/java/org/bukkit/craftbukkit/CraftServer.java
 +++ b/src/main/java/org/bukkit/craftbukkit/CraftServer.java
-@@ -817,7 +817,13 @@ public final class CraftServer implements Server {
+@@ -821,7 +821,13 @@ public final class CraftServer implements Server {
  
      @Override
      public long getConnectionThrottle() {
@@ -248,7 +248,7 @@ index 66f72655c..8f5b55d20 100644
      }
  
      @Override
-@@ -1816,7 +1822,7 @@ public final class CraftServer implements Server {
+@@ -1819,7 +1825,7 @@ public final class CraftServer implements Server {
          if (result == null) {
              NameAndId profile = null;
              // Only fetch an online UUID in online mode
@@ -258,10 +258,10 @@ index 66f72655c..8f5b55d20 100644
                  profile = console.services().nameToIdCache().get(name).orElse(null);
              }
 diff --git a/src/main/java/org/bukkit/craftbukkit/entity/CraftPlayer.java b/src/main/java/org/bukkit/craftbukkit/entity/CraftPlayer.java
-index 8fb53f257..358fb08dd 100644
+index eeee11a69..21e8f47be 100644
 --- a/src/main/java/org/bukkit/craftbukkit/entity/CraftPlayer.java
 +++ b/src/main/java/org/bukkit/craftbukkit/entity/CraftPlayer.java
-@@ -2394,6 +2394,12 @@ public class CraftPlayer extends CraftHumanEntity implements Player {
+@@ -2401,6 +2401,12 @@ public class CraftPlayer extends CraftHumanEntity implements Player {
      private final Player.Spigot spigot = new Player.Spigot()
      {
  

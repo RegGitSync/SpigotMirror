@@ -1,11 +1,11 @@
-From bf68760c5629b6d6dccffc7689a44c6faa2bac62 Mon Sep 17 00:00:00 2001
+From dba637477d53e48806bf70eacf384a819dfec5aa Mon Sep 17 00:00:00 2001
 From: drXor <mcyoungsota@gmail.com>
 Date: Sun, 23 Feb 2014 16:16:59 -0400
 Subject: [PATCH] Implement Silenceable Lightning API
 
 
 diff --git a/src/main/java/org/bukkit/craftbukkit/CraftWorld.java b/src/main/java/org/bukkit/craftbukkit/CraftWorld.java
-index 449f9ef59..24b42220e 100644
+index a95332105..4a3890fcb 100644
 --- a/src/main/java/org/bukkit/craftbukkit/CraftWorld.java
 +++ b/src/main/java/org/bukkit/craftbukkit/CraftWorld.java
 @@ -2014,6 +2014,18 @@ public class CraftWorld extends CraftRegionAccessor implements World {

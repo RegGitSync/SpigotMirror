@@ -1,14 +1,14 @@
-From 9bfb2c863a83850c2b60a56d4d0d9c8a01384198 Mon Sep 17 00:00:00 2001
+From cc4c16aa0bb198681e6e9d7f230985580ffc3f2d Mon Sep 17 00:00:00 2001
 From: lazertester <austin.techhead@gmail.com>
 Date: Sun, 17 Aug 2014 19:56:17 +1000
 Subject: [PATCH] Add Hunger Config Values
 
 
 diff --git a/src/main/java/net/minecraft/server/level/ServerPlayer.java b/src/main/java/net/minecraft/server/level/ServerPlayer.java
-index 349e004c5..c4767eeae 100644
+index e0a3ecf8d..3eed9f840 100644
 --- a/src/main/java/net/minecraft/server/level/ServerPlayer.java
 +++ b/src/main/java/net/minecraft/server/level/ServerPlayer.java
-@@ -1982,21 +1982,21 @@ public class ServerPlayer extends Player {
+@@ -2025,21 +2025,21 @@ public class ServerPlayer extends Player {
  
                  if (i > 0) {
                      this.awardStat(Stats.SWIM_ONE_CM, i);
@@ -33,7 +33,7 @@ index 349e004c5..c4767eeae 100644
                  }
              } else if (this.onClimbable()) {
                  if (dy > 0.0D) {
-@@ -2008,13 +2008,13 @@ public class ServerPlayer extends Player {
+@@ -2051,13 +2051,13 @@ public class ServerPlayer extends Player {
                  if (l > 0) {
                      if (this.isSprinting()) {
                          this.awardStat(Stats.SPRINT_ONE_CM, l);
@@ -50,7 +50,7 @@ index 349e004c5..c4767eeae 100644
                      }
                  }
              } else if (this.isFallFlying()) {
-@@ -2101,9 +2101,9 @@ public class ServerPlayer extends Player {
+@@ -2144,9 +2144,9 @@ public class ServerPlayer extends Player {
          super.jumpFromGround();
          this.awardStat(Stats.JUMP);
          if (this.isSprinting()) {
@@ -63,10 +63,10 @@ index 349e004c5..c4767eeae 100644
  
      }
 diff --git a/src/main/java/net/minecraft/world/entity/player/Player.java b/src/main/java/net/minecraft/world/entity/player/Player.java
-index e1252d9da..9d5af28f3 100644
+index cbfc41263..e737e2970 100644
 --- a/src/main/java/net/minecraft/world/entity/player/Player.java
 +++ b/src/main/java/net/minecraft/world/entity/player/Player.java
-@@ -1292,7 +1292,7 @@ public abstract class Player extends Avatar implements ContainerUser {
+@@ -1317,7 +1317,7 @@ public abstract class Player extends Avatar implements ContainerUser {
                      this.setLastHurtMob(target);
                      this.itemAttackInteraction(target, itemstack, damagesource, flag3);
                      this.damageStatsAndHearts(target, f3);
@@ -76,12 +76,12 @@ index e1252d9da..9d5af28f3 100644
                  }
              }
 diff --git a/src/main/java/net/minecraft/world/food/FoodData.java b/src/main/java/net/minecraft/world/food/FoodData.java
-index 5cc5d7619..f58bb77e1 100644
+index 440b07861..ffa67bd8a 100644
 --- a/src/main/java/net/minecraft/world/food/FoodData.java
 +++ b/src/main/java/net/minecraft/world/food/FoodData.java
-@@ -94,7 +94,7 @@ public class FoodData {
+@@ -93,7 +93,7 @@ public class FoodData {
              if (this.tickTimer >= this.unsaturatedRegenRate) { // CraftBukkit - add regen rate manipulation
-                 player.heal(1.0F, org.bukkit.event.entity.EntityRegainHealthEvent.RegainReason.SATIATED); // CraftBukkit - added RegainReason
+                 player.healNaturally(1.0F, org.bukkit.event.entity.EntityRegainHealthEvent.RegainReason.SATIATED); // CraftBukkit - added RegainReason
                  // this.addExhaustion(6.0F); CraftBukkit - EntityExhaustionEvent
 -                player.causeFoodExhaustion(6.0f, org.bukkit.event.entity.EntityExhaustionEvent.ExhaustionReason.REGEN); // CraftBukkit - EntityExhaustionEvent
 +                player.causeFoodExhaustion(player.level().spigotConfig.regenExhaustion, org.bukkit.event.entity.EntityExhaustionEvent.ExhaustionReason.REGEN); // CraftBukkit - EntityExhaustionEvent // Spigot - Change to use configurable value

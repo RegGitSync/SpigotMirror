@@ -1,4 +1,4 @@
-From c4aca2e650c1175d7c7ca590b1a7af7f6fc3acd9 Mon Sep 17 00:00:00 2001
+From f875943f0426db431ad987154440b31d4625deb5 Mon Sep 17 00:00:00 2001
 From: md_5 <git@md-5.net>
 Date: Mon, 7 Mar 2016 22:14:13 +1100
 Subject: [PATCH] Crop Growth Rates
@@ -19,7 +19,7 @@ index df2394d2f..458aa6f74 100644
          }
  
 diff --git a/src/main/java/net/minecraft/world/level/block/BambooStalkBlock.java b/src/main/java/net/minecraft/world/level/block/BambooStalkBlock.java
-index dbaee962b..e24a8cad5 100644
+index 78be6450c..31b8a8a98 100644
 --- a/src/main/java/net/minecraft/world/level/block/BambooStalkBlock.java
 +++ b/src/main/java/net/minecraft/world/level/block/BambooStalkBlock.java
 @@ -117,7 +117,7 @@ public class BambooStalkBlock extends Block implements BonemealableBlock {
@@ -32,10 +32,10 @@ index dbaee962b..e24a8cad5 100644
  
                  if (i < 16) {
 diff --git a/src/main/java/net/minecraft/world/level/block/Block.java b/src/main/java/net/minecraft/world/level/block/Block.java
-index 2a42a94d8..e926314de 100644
+index 3faf94af7..d5c75fb42 100644
 --- a/src/main/java/net/minecraft/world/level/block/Block.java
 +++ b/src/main/java/net/minecraft/world/level/block/Block.java
-@@ -614,6 +614,18 @@ public class Block extends BlockBehaviour implements ItemLike {
+@@ -592,6 +592,18 @@ public class Block extends BlockBehaviour implements ItemLike {
      }
      // CraftBukkit end
  
@@ -51,9 +51,9 @@ index 2a42a94d8..e926314de 100644
 +    }
 +    // Spigot end
 +
-     private static record ShapePairKey(VoxelShape first, VoxelShape second) {
+     static {
+         IdMapper idmapper = Block.BLOCK_STATE_REGISTRY;
  
-         public boolean equals(Object o) {
 diff --git a/src/main/java/net/minecraft/world/level/block/CactusBlock.java b/src/main/java/net/minecraft/world/level/block/CactusBlock.java
 index 38525e3a5..0ac615605 100644
 --- a/src/main/java/net/minecraft/world/level/block/CactusBlock.java
@@ -136,16 +136,16 @@ index 65f816b65..74b59bde5 100644
  
              if (this.canGrowInto(level.getBlockState(blockpos1))) {
 diff --git a/src/main/java/net/minecraft/world/level/block/MushroomBlock.java b/src/main/java/net/minecraft/world/level/block/MushroomBlock.java
-index c9e5f7bcc..ea76777ea 100644
+index 685ab7c3f..d8708a59c 100644
 --- a/src/main/java/net/minecraft/world/level/block/MushroomBlock.java
 +++ b/src/main/java/net/minecraft/world/level/block/MushroomBlock.java
-@@ -41,7 +41,7 @@ public class MushroomBlock extends VegetationBlock implements BonemealableBlock
+@@ -43,7 +43,7 @@ public class MushroomBlock extends VegetationBlock implements BonemealableBlock
  
      @Override
      protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
 -        if (random.nextInt(25) == 0) {
 +        if (random.nextFloat() < (level.spigotConfig.mushroomModifier / (100.0f * 25))) { // Spigot - SPIGOT-7159: Better modifier resolution
-             if (!this.canSpread(level, pos)) {
+             if (!canSpread(level, pos)) {
                  return;
              }
 diff --git a/src/main/java/net/minecraft/world/level/block/NetherWartBlock.java b/src/main/java/net/minecraft/world/level/block/NetherWartBlock.java
@@ -206,7 +206,7 @@ index 4fd65d6a0..4ee4f2d60 100644
                  }
              }
 diff --git a/src/main/java/net/minecraft/world/level/block/SweetBerryBushBlock.java b/src/main/java/net/minecraft/world/level/block/SweetBerryBushBlock.java
-index d8253a068..f152320df 100644
+index 3608a1be9..ea6325f05 100644
 --- a/src/main/java/net/minecraft/world/level/block/SweetBerryBushBlock.java
 +++ b/src/main/java/net/minecraft/world/level/block/SweetBerryBushBlock.java
 @@ -84,7 +84,7 @@ public class SweetBerryBushBlock extends VegetationBlock implements Bonemealable
@@ -219,10 +219,10 @@ index d8253a068..f152320df 100644
  
              if (!CraftEventFactory.handleBlockGrowEvent(level, pos, blockstate1, 2)) return; // CraftBukkit
 diff --git a/src/main/java/net/minecraft/world/level/block/VineBlock.java b/src/main/java/net/minecraft/world/level/block/VineBlock.java
-index 6b1aab059..59f31d064 100644
+index 6a5ca3bba..720eac3dc 100644
 --- a/src/main/java/net/minecraft/world/level/block/VineBlock.java
 +++ b/src/main/java/net/minecraft/world/level/block/VineBlock.java
-@@ -158,7 +158,7 @@ public class VineBlock extends Block {
+@@ -166,7 +166,7 @@ public class VineBlock extends Block {
      @Override
      protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
          if ((Boolean) level.getGameRules().get(GameRules.SPREAD_VINES)) {

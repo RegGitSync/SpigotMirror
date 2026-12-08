@@ -1,4 +1,4 @@
-From 2f10bed53bbdcd451a1403f876f7bc4fd23f2ea4 Mon Sep 17 00:00:00 2001
+From 1ab2437a2615043f632b842ccbe3eea1a2f8f160 Mon Sep 17 00:00:00 2001
 From: md_5 <git@md-5.net>
 Date: Thu, 27 Jun 2013 17:26:09 +1000
 Subject: [PATCH] Properly Close Inventories
@@ -6,17 +6,17 @@ Subject: [PATCH] Properly Close Inventories
 Properly close inventories when unloading and switching worlds.
 
 diff --git a/src/main/java/net/minecraft/server/level/ServerLevel.java b/src/main/java/net/minecraft/server/level/ServerLevel.java
-index acd2b8e84..3b29b0c21 100644
+index f900c1e58..e7de7831d 100644
 --- a/src/main/java/net/minecraft/server/level/ServerLevel.java
 +++ b/src/main/java/net/minecraft/server/level/ServerLevel.java
-@@ -1288,6 +1288,15 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
+@@ -1286,6 +1286,15 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
      }
  
      public void unload(LevelChunk levelChunk) {
 +        // Spigot Start
 +        for (net.minecraft.world.level.block.entity.BlockEntity blockentity : levelChunk.getBlockEntities().values()) {
 +            if (blockentity instanceof net.minecraft.world.Container) {
-+                for (org.bukkit.entity.HumanEntity h : Lists.newArrayList(((net.minecraft.world.Container) blockentity).getViewers())) {
++                for (org.bukkit.entity.HumanEntity h : new ArrayList<>(((net.minecraft.world.Container) blockentity).getViewers())) {
 +                    h.closeInventory();
 +                }
 +            }
@@ -25,13 +25,13 @@ index acd2b8e84..3b29b0c21 100644
          levelChunk.clearAllBlockEntities();
          levelChunk.unregisterTickContainerFromLevel(this);
          this.debugSynchronizers.dropChunk(levelChunk.getPos());
-@@ -2281,6 +2290,13 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
+@@ -2282,6 +2291,13 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
  
          public void onTrackingEnd(Entity entity) {
              org.spigotmc.AsyncCatcher.catchOp("entity unregister"); // Spigot
 +            // Spigot Start
 +            if (entity.getBukkitEntity() instanceof org.bukkit.inventory.InventoryHolder && (!(entity instanceof ServerPlayer) || entity.getRemovalReason() != Entity.RemovalReason.KILLED)) { // SPIGOT-6876: closeInventory clears death message
-+                for (org.bukkit.entity.HumanEntity h : Lists.newArrayList(((org.bukkit.inventory.InventoryHolder) entity.getBukkitEntity()).getInventory().getViewers())) {
++                for (org.bukkit.entity.HumanEntity h : new ArrayList<>(((org.bukkit.inventory.InventoryHolder) entity.getBukkitEntity()).getInventory().getViewers())) {
 +                    h.closeInventory();
 +                }
 +            }

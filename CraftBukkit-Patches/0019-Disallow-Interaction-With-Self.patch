@@ -1,14 +1,14 @@
-From 7a3e7cc1b09506827624d9bd4c1515119510e520 Mon Sep 17 00:00:00 2001
+From 9acb94dc8eead1816ae3a9964e09a7010d3d00f5 Mon Sep 17 00:00:00 2001
 From: md_5 <git@md-5.net>
 Date: Fri, 28 Jun 2013 19:52:54 +1000
 Subject: [PATCH] Disallow Interaction With Self
 
 
 diff --git a/src/main/java/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/src/main/java/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-index 0cd19d4f8..d4631c758 100644
+index 9948a2384..4dec89744 100644
 --- a/src/main/java/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 +++ b/src/main/java/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-@@ -2787,6 +2787,13 @@ public class ServerGamePacketListenerImpl extends ServerCommonPacketListenerImpl
+@@ -2788,6 +2788,13 @@ public class ServerGamePacketListenerImpl extends ServerCommonPacketListenerImpl
          if (this.hasClientLoaded()) {
              ServerLevel serverlevel = this.player.level();
              Entity entity = serverlevel.getEntityOrPart(packet.entityId());

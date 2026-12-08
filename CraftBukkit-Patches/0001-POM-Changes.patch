@@ -1,4 +1,4 @@
-From aa733c703b835503a237bbe387a2192ebcc90e9a Mon Sep 17 00:00:00 2001
+From 18bed8145b1f78e521969976cb42ebd6d0d13eb6 Mon Sep 17 00:00:00 2001
 From: md_5 <git@md-5.net>
 Date: Tue, 2 Jul 2013 13:07:39 +1000
 Subject: [PATCH] POM Changes
@@ -34,7 +34,7 @@ index 854cd8ae7..ec33a5002 100644
          <!-- See https://checkstyle.org/checks/imports/index.html -->
          <module name="AvoidStarImport">
 diff --git a/pom.xml b/pom.xml
-index 82e1f46cb..b7a575609 100644
+index 5ca81c2d0..bd609957b 100644
 --- a/pom.xml
 +++ b/pom.xml
 @@ -1,13 +1,20 @@
@@ -46,7 +46,7 @@ index 82e1f46cb..b7a575609 100644
 +    <groupId>org.spigotmc</groupId>
 +    <artifactId>spigot</artifactId>
      <packaging>jar</packaging>
-     <version>26.3-R0.1-SNAPSHOT</version>
+     <version>26.4-R0.1-SNAPSHOT</version>
 -    <name>CraftBukkit</name>
 +    <name>Spigot</name>
      <url>https://www.spigotmc.org/</url>
@@ -72,7 +72,7 @@ index 82e1f46cb..b7a575609 100644
              <version>${project.version}</version>
              <scope>compile</scope>
          </dependency>
-@@ -370,11 +377,26 @@
+@@ -382,11 +389,26 @@
                  <groupId>net.md-5</groupId>
                  <artifactId>scriptus</artifactId>
                  <version>0.5.1</version>
@@ -102,7 +102,7 @@ index 82e1f46cb..b7a575609 100644
                          <phase>initialize</phase>
                          <goals>
                              <goal>describe</goal>
-@@ -394,7 +416,7 @@
+@@ -406,7 +428,7 @@
                          <manifestEntries>
                              <Main-Class>org.bukkit.craftbukkit.Main</Main-Class>
                              <Implementation-Title>CraftBukkit</Implementation-Title>

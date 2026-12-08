@@ -1,4 +1,4 @@
-From 0db9bc3964f4abaf9e9a6d71abd75f1398f9ee32 Mon Sep 17 00:00:00 2001
+From bbce5c6ca1e8c82af2b86d4c1bf9187fe025672e Mon Sep 17 00:00:00 2001
 From: md_5 <git@md-5.net>
 Date: Mon, 20 Jan 2014 13:44:07 +1100
 Subject: [PATCH] Catch stalling on corrupted map data / NBT arrays.

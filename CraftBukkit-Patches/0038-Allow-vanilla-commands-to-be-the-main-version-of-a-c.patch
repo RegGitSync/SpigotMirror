@@ -1,14 +1,14 @@
-From bb07bca3a3519151391e76feba782685f15417e4 Mon Sep 17 00:00:00 2001
+From 76c25ca6f3fee8d91a0e0ca7e2d6a20703ac7b60 Mon Sep 17 00:00:00 2001
 From: Thinkofdeath <thethinkofdeath@gmail.com>
 Date: Wed, 12 Feb 2014 20:44:14 +0000
 Subject: [PATCH] Allow vanilla commands to be the main version of a command
 
 
 diff --git a/src/main/java/org/bukkit/craftbukkit/CraftServer.java b/src/main/java/org/bukkit/craftbukkit/CraftServer.java
-index 8f5b55d20..af7418a10 100644
+index 28cae945b..db344e407 100644
 --- a/src/main/java/org/bukkit/craftbukkit/CraftServer.java
 +++ b/src/main/java/org/bukkit/craftbukkit/CraftServer.java
-@@ -500,8 +500,11 @@ public final class CraftServer implements Server {
+@@ -501,8 +501,11 @@ public final class CraftServer implements Server {
          }
  
          if (type == PluginLoadOrder.POSTWORLD) {
@@ -21,7 +21,7 @@ index 8f5b55d20..af7418a10 100644
              commandMap.registerServerAliases();
              DefaultPermissions.registerCorePermissions();
              CraftDefaultPermissions.registerCorePermissions();
-@@ -515,12 +518,21 @@ public final class CraftServer implements Server {
+@@ -516,12 +519,21 @@ public final class CraftServer implements Server {
          pluginManager.disablePlugins();
      }
  
@@ -30,7 +30,7 @@ index 8f5b55d20..af7418a10 100644
          Commands dispatcher = console.vanillaCommandDispatcher;
  
          // Build a list of all Vanilla commands and create wrappers
-         for (CommandNode<CommandSourceStack> cmd : dispatcher.getDispatcher().getRoot().getChildren()) {
+         for (CommandNode<CommandSourceStack> cmd : dispatcher.dispatcher.getRoot().getChildren()) {
 -            commandMap.register("minecraft", new VanillaCommandWrapper(dispatcher, cmd));
 +            // Spigot start
 +            VanillaCommandWrapper wrapper = new VanillaCommandWrapper(dispatcher, cmd);

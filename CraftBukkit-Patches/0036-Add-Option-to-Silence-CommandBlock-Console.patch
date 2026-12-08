@@ -1,20 +1,20 @@
-From 6a7e3badeed90e91665cd077bc7b06b8d20a389b Mon Sep 17 00:00:00 2001
+From 0c7a5b72afff9a45f786c16949c90ed7c3428f9a Mon Sep 17 00:00:00 2001
 From: md_5 <git@md-5.net>
 Date: Sun, 9 Feb 2014 14:39:01 +1100
 Subject: [PATCH] Add Option to Silence CommandBlock Console
 
 
 diff --git a/src/main/java/net/minecraft/commands/CommandSourceStack.java b/src/main/java/net/minecraft/commands/CommandSourceStack.java
-index 1d766c75d..a5845a485 100644
+index 225b48a8e..2fdb73f3b 100644
 --- a/src/main/java/net/minecraft/commands/CommandSourceStack.java
 +++ b/src/main/java/net/minecraft/commands/CommandSourceStack.java
-@@ -353,7 +353,7 @@ public class CommandSourceStack implements SharedSuggestionProvider, ExecutionCo
+@@ -329,7 +329,7 @@ public class CommandSourceStack implements ExecutionCommandSource<CommandSourceS
              }
          }
  
--        if (this.source != this.server && (Boolean) gamerules.get(GameRules.LOG_ADMIN_COMMANDS)) {
-+        if (this.source != this.server && (Boolean) gamerules.get(GameRules.LOG_ADMIN_COMMANDS) && !org.spigotmc.SpigotConfig.silentCommandBlocks) { // Spigot
-             this.server.sendSystemMessage(component1);
+-        if (source != server && (Boolean) gamerules.get(GameRules.LOG_ADMIN_COMMANDS)) {
++        if (source != server && (Boolean) gamerules.get(GameRules.LOG_ADMIN_COMMANDS) && !org.spigotmc.SpigotConfig.silentCommandBlocks) { // Spigot
+             server.sendSystemMessage(component2);
          }
  
 diff --git a/src/main/java/org/spigotmc/SpigotConfig.java b/src/main/java/org/spigotmc/SpigotConfig.java

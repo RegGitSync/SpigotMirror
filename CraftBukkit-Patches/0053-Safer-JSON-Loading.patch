@@ -1,14 +1,14 @@
-From d1a46a9a43d9fbec07e651d27c143a1c2378a34e Mon Sep 17 00:00:00 2001
+From 965e663fad35b976ab52666dfc4390fc57c2c9ba Mon Sep 17 00:00:00 2001
 From: Suddenly <suddenly@suddenly.coffee>
 Date: Tue, 8 Jul 2014 09:44:18 +1000
 Subject: [PATCH] Safer JSON Loading
 
 
 diff --git a/src/main/java/net/minecraft/server/players/CachedUserNameToIdResolver.java b/src/main/java/net/minecraft/server/players/CachedUserNameToIdResolver.java
-index 9956189e9..d019201ae 100644
+index 26541d896..f53da6c7b 100644
 --- a/src/main/java/net/minecraft/server/players/CachedUserNameToIdResolver.java
 +++ b/src/main/java/net/minecraft/server/players/CachedUserNameToIdResolver.java
-@@ -176,6 +176,11 @@ public class CachedUserNameToIdResolver implements UserNameToIdResolver {
+@@ -177,6 +177,11 @@ public class CachedUserNameToIdResolver implements UserNameToIdResolver {
              });
          } catch (FileNotFoundException filenotfoundexception) {
              ;
@@ -21,7 +21,7 @@ index 9956189e9..d019201ae 100644
              CachedUserNameToIdResolver.LOGGER.warn("Failed to load profile cache {}", this.file, ioexception);
          }
 diff --git a/src/main/java/net/minecraft/server/players/StoredUserList.java b/src/main/java/net/minecraft/server/players/StoredUserList.java
-index 2acff86fe..33052ee3a 100644
+index 1866ef43d..73afdb9b6 100644
 --- a/src/main/java/net/minecraft/server/players/StoredUserList.java
 +++ b/src/main/java/net/minecraft/server/players/StoredUserList.java
 @@ -171,6 +171,14 @@ public abstract class StoredUserList<K, V extends StoredUserEntry<K>> {

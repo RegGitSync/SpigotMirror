@@ -1,4 +1,4 @@
-From 9858d189b335c575f6658e658c5264a00b4f122b Mon Sep 17 00:00:00 2001
+From abe53791044b3adc3183cec13ee438da80613e8d Mon Sep 17 00:00:00 2001
 From: md_5 <git@md-5.net>
 Date: Fri, 4 Jul 2014 13:28:45 +1000
 Subject: [PATCH] Further Seed Customisation
@@ -6,20 +6,20 @@ Subject: [PATCH] Further Seed Customisation
 Allow server admins that really want to to customise the seeds used in world generation even further.
 
 diff --git a/src/main/java/net/minecraft/server/level/ChunkMap.java b/src/main/java/net/minecraft/server/level/ChunkMap.java
-index 57a238cfc..1ddf32a20 100644
+index 2eaae20b0..b119ed03b 100644
 --- a/src/main/java/net/minecraft/server/level/ChunkMap.java
 +++ b/src/main/java/net/minecraft/server/level/ChunkMap.java
-@@ -211,7 +211,7 @@ public class ChunkMap extends SimpleRegionStorage implements ChunkHolder.PlayerP
-             this.randomState = RandomState.create(registryaccess.lookupOrThrow(Registries.NOISE), j, false, Blocks.STONE.defaultBlockState(), 63, NoiseRouterData.none());
+@@ -201,7 +201,7 @@ public class ChunkMap extends SimpleRegionStorage implements ChunkHolder.PlayerP
          }
- 
--        this.chunkGeneratorState = generator.createState(registryaccess.lookupOrThrow(Registries.STRUCTURE_SET), this.randomState, j);
-+        this.chunkGeneratorState = generator.createState(registryaccess.lookupOrThrow(Registries.STRUCTURE_SET), this.randomState, j, level.spigotConfig); // Spigot
+         this.randomState = RandomState.createForGenerator(holderlookup_provider.lookupOrThrow(Registries.NOISE), j, randomGenerator, level);
+         // CraftBukkit end
+-        this.chunkGeneratorState = generator.createState(holderlookup_provider.lookupOrThrow(Registries.STRUCTURE_SET), this.randomState, j);
++        this.chunkGeneratorState = generator.createState(holderlookup_provider.lookupOrThrow(Registries.STRUCTURE_SET), this.randomState, j, level.spigotConfig); // Spigot
          this.mainThreadExecutor = mainThreadExecutor;
          ConsecutiveExecutor consecutiveexecutor = new ConsecutiveExecutor(executor, "worldgen");
  
 diff --git a/src/main/java/net/minecraft/world/entity/monster/cubemob/Slime.java b/src/main/java/net/minecraft/world/entity/monster/cubemob/Slime.java
-index 178d7e827..a4ded657c 100644
+index 29abd7abf..3e9982adc 100644
 --- a/src/main/java/net/minecraft/world/entity/monster/cubemob/Slime.java
 +++ b/src/main/java/net/minecraft/world/entity/monster/cubemob/Slime.java
 @@ -93,7 +93,7 @@ public class Slime extends AbstractCubeMob implements Enemy {
@@ -32,10 +32,10 @@ index 178d7e827..a4ded657c 100644
              if (random.nextInt(10) == 0 && flag && pos.getY() < 40) {
                  return checkMobSpawnRules(type, level, spawnReason, pos, random);
 diff --git a/src/main/java/net/minecraft/world/level/chunk/ChunkGenerator.java b/src/main/java/net/minecraft/world/level/chunk/ChunkGenerator.java
-index f40132788..e37904285 100644
+index be4c449d2..347ac1980 100644
 --- a/src/main/java/net/minecraft/world/level/chunk/ChunkGenerator.java
 +++ b/src/main/java/net/minecraft/world/level/chunk/ChunkGenerator.java
-@@ -120,8 +120,8 @@ public abstract class ChunkGenerator {
+@@ -121,8 +121,8 @@ public abstract class ChunkGenerator {
  
      protected abstract MapCodec<? extends ChunkGenerator> codec();
  
@@ -148,10 +148,10 @@ index 57991ab9f..be5e3caa2 100644
      private static boolean hasBiomesForStructureSet(StructureSet structureSet, BiomeSource biomeSource) {
          Stream<Holder<Biome>> stream = structureSet.structures().stream().flatMap((structureset_structureselectionentry) -> {
 diff --git a/src/main/java/net/minecraft/world/level/levelgen/FlatLevelSource.java b/src/main/java/net/minecraft/world/level/levelgen/FlatLevelSource.java
-index b9a8a239f..35f7a8131 100644
+index 77e4364a2..8a6b839f3 100644
 --- a/src/main/java/net/minecraft/world/level/levelgen/FlatLevelSource.java
 +++ b/src/main/java/net/minecraft/world/level/levelgen/FlatLevelSource.java
-@@ -52,14 +52,14 @@ public class FlatLevelSource extends ChunkGenerator {
+@@ -50,14 +50,14 @@ public class FlatLevelSource extends ChunkGenerator {
      }
  
      @Override

@@ -1,4 +1,4 @@
-From bfb22bc92394afda7fb33c397d3a0708fefa7837 Mon Sep 17 00:00:00 2001
+From 76c0b7182573e32aaa270ddb7767bbb0e8d72266 Mon Sep 17 00:00:00 2001
 From: Jonas Konrad <me@yawk.at>
 Date: Fri, 25 Apr 2014 23:46:46 +0200
 Subject: [PATCH] Fix race condition that could kill connections before they
@@ -12,10 +12,10 @@ initialized. The ServerConnection does not remove NetworkManagers with
 this flag.
 
 diff --git a/src/main/java/net/minecraft/network/Connection.java b/src/main/java/net/minecraft/network/Connection.java
-index bc71bdbe5..17bc6a035 100644
+index c6c15a148..9688c01d1 100644
 --- a/src/main/java/net/minecraft/network/Connection.java
 +++ b/src/main/java/net/minecraft/network/Connection.java
-@@ -78,6 +78,7 @@ public class Connection extends SimpleChannelInboundHandler<Packet<?>> {
+@@ -79,6 +79,7 @@ public class Connection extends SimpleChannelInboundHandler<Packet<?>> {
      // Spigot Start
      public java.util.UUID spoofedUUID;
      public com.mojang.authlib.properties.Property[] spoofedProfile;
@@ -23,7 +23,7 @@ index bc71bdbe5..17bc6a035 100644
      // Spigot End
      private volatile @Nullable PacketListener disconnectListener;
      private volatile @Nullable PacketListener packetListener;
-@@ -101,6 +102,9 @@ public class Connection extends SimpleChannelInboundHandler<Packet<?>> {
+@@ -108,6 +109,9 @@ public class Connection extends SimpleChannelInboundHandler<Packet<?>> {
          super.channelActive(ctx);
          this.channel = ctx.channel();
          this.address = this.channel.remoteAddress();
@@ -33,7 +33,7 @@ index bc71bdbe5..17bc6a035 100644
          if (this.delayedDisconnect != null) {
              this.disconnect(this.delayedDisconnect);
          }
-@@ -432,6 +436,9 @@ public class Connection extends SimpleChannelInboundHandler<Packet<?>> {
+@@ -465,6 +469,9 @@ public class Connection extends SimpleChannelInboundHandler<Packet<?>> {
      }
  
      public void disconnect(DisconnectionDetails details) {
@@ -44,10 +44,10 @@ index bc71bdbe5..17bc6a035 100644
              this.delayedDisconnect = details;
          }
 diff --git a/src/main/java/net/minecraft/server/network/ServerConnectionListener.java b/src/main/java/net/minecraft/server/network/ServerConnectionListener.java
-index fe8afb1b9..a8768c966 100644
+index 04ece6618..af9c7327c 100644
 --- a/src/main/java/net/minecraft/server/network/ServerConnectionListener.java
 +++ b/src/main/java/net/minecraft/server/network/ServerConnectionListener.java
-@@ -199,6 +199,10 @@ public class ServerConnectionListener {
+@@ -198,6 +198,10 @@ public class ServerConnectionListener {
                              connection.setReadOnly();
                          }
                      } else {

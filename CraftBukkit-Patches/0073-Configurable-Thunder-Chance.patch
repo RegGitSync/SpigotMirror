@@ -1,14 +1,14 @@
-From 0244d53ac3808085686170d791f871aa6a38148b Mon Sep 17 00:00:00 2001
+From cad6248a547e34fb0bd5e9748d425e90cdeccf72 Mon Sep 17 00:00:00 2001
 From: md_5 <git@md-5.net>
 Date: Sun, 24 Oct 2021 20:29:25 +1100
 Subject: [PATCH] Configurable Thunder Chance
 
 
 diff --git a/src/main/java/net/minecraft/server/level/ServerLevel.java b/src/main/java/net/minecraft/server/level/ServerLevel.java
-index 27f8b837d..1575ea979 100644
+index e486fbe92..69bbc4ca4 100644
 --- a/src/main/java/net/minecraft/server/level/ServerLevel.java
 +++ b/src/main/java/net/minecraft/server/level/ServerLevel.java
-@@ -668,7 +668,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
+@@ -666,7 +666,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
          ProfilerFiller profilerfiller = Profiler.get();
  
          profilerfiller.push("thunder");

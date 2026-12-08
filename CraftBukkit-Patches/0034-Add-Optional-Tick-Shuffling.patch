@@ -1,4 +1,4 @@
-From e949a1750aa19937332c80174d679a00cbfa171a Mon Sep 17 00:00:00 2001
+From d737ce96bcca115caab5dca3b010c233e924baee Mon Sep 17 00:00:00 2001
 From: md_5 <git@md-5.net>
 Date: Mon, 27 Jan 2014 08:39:26 +1100
 Subject: [PATCH] Add Optional Tick Shuffling
@@ -6,10 +6,10 @@ Subject: [PATCH] Add Optional Tick Shuffling
 This prevents players from 'gaming' the server, and strategically relogging to increase their position in the tick order.
 
 diff --git a/src/main/java/net/minecraft/server/network/ServerConnectionListener.java b/src/main/java/net/minecraft/server/network/ServerConnectionListener.java
-index 8a12ebc20..fe8afb1b9 100644
+index 3c9ea4b98..04ece6618 100644
 --- a/src/main/java/net/minecraft/server/network/ServerConnectionListener.java
 +++ b/src/main/java/net/minecraft/server/network/ServerConnectionListener.java
-@@ -169,6 +169,13 @@ public class ServerConnectionListener {
+@@ -168,6 +168,13 @@ public class ServerConnectionListener {
      public void tick() {
          synchronized (this.connections) {
              this.addPendingConnections();

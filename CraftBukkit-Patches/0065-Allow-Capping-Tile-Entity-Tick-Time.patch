@@ -1,4 +1,4 @@
-From 23cab23b8d5639a2e0054a948badaa61abae4dd9 Mon Sep 17 00:00:00 2001
+From 4642febee76313c1494c536c911a31e8eae15a4a Mon Sep 17 00:00:00 2001
 From: md_5 <git@md-5.net>
 Date: Fri, 20 Feb 2015 21:39:31 +1100
 Subject: [PATCH] Allow Capping (Tile)Entity Tick Time.
@@ -10,10 +10,10 @@ For tiles there is very little tradeoff for this option, as tile ticks are based
 This feature was commisioned by Chunkr.
 
 diff --git a/src/main/java/net/minecraft/world/level/Level.java b/src/main/java/net/minecraft/world/level/Level.java
-index 42d62f670..5ef5c8c98 100644
+index 04f423b61..483c0931b 100644
 --- a/src/main/java/net/minecraft/world/level/Level.java
 +++ b/src/main/java/net/minecraft/world/level/Level.java
-@@ -165,6 +165,9 @@ public abstract class Level implements LevelAccessor, AutoCloseable {
+@@ -162,6 +162,9 @@ public abstract class Level implements LevelAccessor, AutoCloseable {
  
      public final SpigotTimings.WorldTimingsHandler timings; // Spigot
      public static BlockPos lastPhysicsProblem; // Spigot
@@ -23,7 +23,7 @@ index 42d62f670..5ef5c8c98 100644
  
      public CraftWorld getWorld() {
          return this.world;
-@@ -201,6 +204,8 @@ public abstract class Level implements LevelAccessor, AutoCloseable {
+@@ -196,6 +199,8 @@ public abstract class Level implements LevelAccessor, AutoCloseable {
          this.palettedContainerFactory = PalettedContainerFactory.create(registryAccess);
          this.damageSources = new DamageSources(registryAccess);
          timings = new SpigotTimings.WorldTimingsHandler(this); // Spigot - code below can generate new world and access timings
@@ -32,7 +32,7 @@ index 42d62f670..5ef5c8c98 100644
      }
  
      public int getNextEntityId() {
-@@ -582,14 +587,23 @@ public abstract class Level implements LevelAccessor, AutoCloseable {
+@@ -591,14 +596,23 @@ public abstract class Level implements LevelAccessor, AutoCloseable {
          timings.tileEntityPending.stopTiming(); // Spigot
  
          timings.tileEntityTick.startTiming(); // Spigot

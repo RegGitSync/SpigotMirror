@@ -1,11 +1,11 @@
-From 5d3adcb1e26e19ed7f003715cccee549eeab4588 Mon Sep 17 00:00:00 2001
+From 2821e113448a9cf4e9ebc7d975b6098a9314c53c Mon Sep 17 00:00:00 2001
 From: drXor <mcyoung@mit.edu>
 Date: Sat, 9 Aug 2014 13:56:51 -0400
 Subject: [PATCH] Configurable Hanging Tick
 
 
 diff --git a/src/main/java/net/minecraft/world/entity/decoration/BlockAttachedEntity.java b/src/main/java/net/minecraft/world/entity/decoration/BlockAttachedEntity.java
-index f6e3ec37e..077fc554c 100644
+index 6aedc1f01..cbe2d3166 100644
 --- a/src/main/java/net/minecraft/world/entity/decoration/BlockAttachedEntity.java
 +++ b/src/main/java/net/minecraft/world/entity/decoration/BlockAttachedEntity.java
 @@ -54,7 +54,7 @@ public abstract class BlockAttachedEntity extends Entity {

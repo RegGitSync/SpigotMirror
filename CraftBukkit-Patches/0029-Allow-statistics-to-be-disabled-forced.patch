@@ -1,11 +1,11 @@
-From 45d9ea27d666bbc3c23614b7a6fd04d55f530ddd Mon Sep 17 00:00:00 2001
+From 40be4d818c44d580bc86db6a221eb7389b2c3dfb Mon Sep 17 00:00:00 2001
 From: Thinkofdeath <thethinkofdeath@gmail.com>
 Date: Tue, 7 Jan 2014 15:56:26 +0000
 Subject: [PATCH] Allow statistics to be disabled/forced
 
 
 diff --git a/src/main/java/net/minecraft/stats/ServerStatsCounter.java b/src/main/java/net/minecraft/stats/ServerStatsCounter.java
-index 87573c271..9638f36e6 100644
+index 9d5e387ea..13e9f4eb0 100644
 --- a/src/main/java/net/minecraft/stats/ServerStatsCounter.java
 +++ b/src/main/java/net/minecraft/stats/ServerStatsCounter.java
 @@ -77,6 +77,13 @@ public class ServerStatsCounter extends StatsCounter {

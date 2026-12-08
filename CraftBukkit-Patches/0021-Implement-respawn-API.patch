@@ -1,14 +1,14 @@
-From 067e670c82aa741889eaa8232c7d041e938d4394 Mon Sep 17 00:00:00 2001
+From 0a6ece1643d77ac476b850480137836787d85ad2 Mon Sep 17 00:00:00 2001
 From: ninja- <xninja@openmailbox.org>
 Date: Tue, 8 Oct 2013 14:34:49 +0200
 Subject: [PATCH] Implement respawn API.
 
 
 diff --git a/src/main/java/org/bukkit/craftbukkit/entity/CraftPlayer.java b/src/main/java/org/bukkit/craftbukkit/entity/CraftPlayer.java
-index 6c927065f..8fb53f257 100644
+index f3ed87de5..eeee11a69 100644
 --- a/src/main/java/org/bukkit/craftbukkit/entity/CraftPlayer.java
 +++ b/src/main/java/org/bukkit/craftbukkit/entity/CraftPlayer.java
-@@ -2393,6 +2393,15 @@ public class CraftPlayer extends CraftHumanEntity implements Player {
+@@ -2400,6 +2400,15 @@ public class CraftPlayer extends CraftHumanEntity implements Player {
      // Spigot start
      private final Player.Spigot spigot = new Player.Spigot()
      {

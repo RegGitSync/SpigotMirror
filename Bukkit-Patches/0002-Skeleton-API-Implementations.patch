@@ -1,4 +1,4 @@
-From 76cd7ebd2467420132db7eac7a010b9e511c6f1a Mon Sep 17 00:00:00 2001
+From bd0206d5f5f3d438daae2b87981acc5d7072ee0a Mon Sep 17 00:00:00 2001
 From: md_5 <git@md-5.net>
 Date: Mon, 15 May 2017 15:16:15 +1000
 Subject: [PATCH] Skeleton API Implementations
@@ -120,10 +120,10 @@ index 158ac20f..d913298e 100644
 +    // Spigot end
  }
 diff --git a/src/main/java/org/bukkit/entity/Player.java b/src/main/java/org/bukkit/entity/Player.java
-index 25bfe50c..dc515a7d 100644
+index 759dcedc..62cc1779 100644
 --- a/src/main/java/org/bukkit/entity/Player.java
 +++ b/src/main/java/org/bukkit/entity/Player.java
-@@ -2303,4 +2303,14 @@ public interface Player extends HumanEntity, Conversable, OfflinePlayer, PluginM
+@@ -2315,4 +2315,14 @@ public interface Player extends HumanEntity, Conversable, OfflinePlayer, PluginM
       */
      @ApiStatus.Experimental
      public void showDialog(@NotNull NamespacedKey dialog);

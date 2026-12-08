@@ -1,4 +1,4 @@
-From ef281ef5a734f184f33042bd3214e1c4aba4e0e1 Mon Sep 17 00:00:00 2001
+From 805b499050607e1b863fd873a6848370781cf784 Mon Sep 17 00:00:00 2001
 From: md_5 <git@md-5.net>
 Date: Mon, 13 Jul 2015 19:10:15 +1000
 Subject: [PATCH] Add restart API.
