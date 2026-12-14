@@ -1,4 +1,4 @@
-From 7732df6093ae6de835fd24f26bb8190932f158b8 Mon Sep 17 00:00:00 2001
+From 65515cbd46bf455bced2cd7a20d3bf7ebcd5b285 Mon Sep 17 00:00:00 2001
 From: md_5 <git@md-5.net>
 Date: Fri, 21 Jun 2013 18:05:54 +1000
 Subject: [PATCH] Allow Disabling of Command TabComplete
@@ -17,10 +17,10 @@ index e5a2d17ba..3f7c2960c 100644
      }
  
 diff --git a/src/main/java/net/minecraft/commands/SuggestionBox.java b/src/main/java/net/minecraft/commands/SuggestionBox.java
-index f798758ee..b97035a76 100644
+index 789c6d9e6..c79da6a03 100644
 --- a/src/main/java/net/minecraft/commands/SuggestionBox.java
 +++ b/src/main/java/net/minecraft/commands/SuggestionBox.java
-@@ -146,6 +146,7 @@ public class SuggestionBox extends CommandBox<SuggestionContext> {
+@@ -138,6 +138,7 @@ public class SuggestionBox extends CommandBox<SuggestionContext> {
  
      private static <S> void fillUsableCommands(CommandNode<S> source, CommandNode<S> target, S commandFilter, Map<CommandNode<S>, CommandNode<S>> converted) {
          for (CommandNode<S> commandnode2 : source.getChildren()) {

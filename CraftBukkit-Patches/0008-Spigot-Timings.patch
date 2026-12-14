@@ -1,4 +1,4 @@
-From 093fddbfa91861c45feb0a1f035ab6788a2b15c9 Mon Sep 17 00:00:00 2001
+From bc4476e941e5637a84ec033443d1c7d596fcbe45 Mon Sep 17 00:00:00 2001
 From: Aikar <aikar@aikar.co>
 Date: Thu, 10 Jan 2013 00:18:11 -0500
 Subject: [PATCH] Spigot Timings
@@ -6,7 +6,7 @@ Subject: [PATCH] Spigot Timings
 Overhauls the Timings System adding performance tracking all around the Minecraft Server
 
 diff --git a/src/main/java/net/minecraft/server/MinecraftServer.java b/src/main/java/net/minecraft/server/MinecraftServer.java
-index 970922bcb..255cd86bc 100644
+index 62adea2b1..251af34fc 100644
 --- a/src/main/java/net/minecraft/server/MinecraftServer.java
 +++ b/src/main/java/net/minecraft/server/MinecraftServer.java
 @@ -221,6 +221,8 @@ import org.jline.terminal.Terminal;
@@ -18,7 +18,7 @@ index 970922bcb..255cd86bc 100644
  public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTask> implements CommandSource, ServerInfo, ChunkIOErrorReporter {
  
      public static final Logger LOGGER = LogUtils.getLogger();
-@@ -1373,6 +1375,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -1389,6 +1391,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
              }
          }
  
@@ -26,7 +26,7 @@ index 970922bcb..255cd86bc 100644
          ++this.tickCount;
          this.tickRateManager.tick();
          this.tickChildren(haveTime);
-@@ -1398,6 +1401,8 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -1414,6 +1417,8 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
          this.smoothedTickTimeMillis = this.smoothedTickTimeMillis * 0.8F + (float) k / (float) TimeUtil.NANOSECONDS_PER_MILLISECOND * 0.19999999F;
          this.logTickMethodTime(i);
          profilerfiller.pop();
@@ -35,7 +35,7 @@ index 970922bcb..255cd86bc 100644
      }
  
      protected void processPacketsAndTick(boolean sprinting) {
-@@ -1417,6 +1422,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -1433,6 +1438,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
  
      private void autoSave() {
          this.ticksUntilAutosave = this.autosavePeriod; // CraftBukkit
@@ -43,7 +43,7 @@ index 970922bcb..255cd86bc 100644
          MinecraftServer.LOGGER.debug("Autosave started");
          ProfilerFiller profilerfiller = Profiler.get();
  
-@@ -1424,6 +1430,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -1440,6 +1446,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
          this.saveEverything(true, false, false);
          profilerfiller.pop();
          MinecraftServer.LOGGER.debug("Autosave finished");
@@ -51,7 +51,7 @@ index 970922bcb..255cd86bc 100644
      }
  
      private void logTickMethodTime(long startTime) {
-@@ -1496,10 +1503,15 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -1512,10 +1519,15 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
          this.getPlayerList().getPlayers().forEach((serverplayer) -> {
              serverplayer.connection.suspendFlushing();
          });
@@ -67,7 +67,7 @@ index 970922bcb..255cd86bc 100644
          if (this.tickRateManager.runsNormally()) {
              profilerfiller.push("clocks");
              // CraftBukkit start
-@@ -1515,15 +1527,18 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -1531,12 +1543,15 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
              this.forceGameTimeSynchronization();
              profilerfiller.pop();
          }
@@ -77,16 +77,13 @@ index 970922bcb..255cd86bc 100644
          this.updateEffectiveRespawnData();
  
          // CraftBukkit start
-         // Run tasks that are waiting on processing
 +        SpigotTimings.processQueueTimer.startTiming(); // Spigot
-         while (!processQueue.isEmpty()) {
-             processQueue.remove().run();
-         }
+         this.processQueuedTasks();
 +        SpigotTimings.processQueueTimer.stopTiming(); // Spigot
          // CraftBukkit end
  
          for (ServerLevel serverlevel : this.getAllLevels()) {
-@@ -1535,7 +1550,9 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -1548,7 +1563,9 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
              profilerfiller.push("tick");
  
              try {
@@ -96,7 +93,7 @@ index 970922bcb..255cd86bc 100644
              } catch (Throwable throwable) {
                  CrashReport crashreport = CrashReport.forThrowable(throwable, "Exception ticking world");
  
-@@ -1548,9 +1565,13 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -1561,9 +1578,13 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
          }
  
          profilerfiller.popPush("connection");
@@ -110,7 +107,7 @@ index 970922bcb..255cd86bc 100644
          profilerfiller.popPush("debugSubscribers");
          this.debugSubscribers.tick();
          if (this.tickRateManager.runsNormally()) {
-@@ -1560,9 +1581,11 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -1573,9 +1594,11 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
  
          profilerfiller.popPush("server gui refresh");
  

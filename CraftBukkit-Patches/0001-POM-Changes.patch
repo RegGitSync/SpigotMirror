@@ -1,4 +1,4 @@
-From 18bed8145b1f78e521969976cb42ebd6d0d13eb6 Mon Sep 17 00:00:00 2001
+From 7f9faa540f2a52debb50c4eb2ad9aaf3af59534a Mon Sep 17 00:00:00 2001
 From: md_5 <git@md-5.net>
 Date: Tue, 2 Jul 2013 13:07:39 +1000
 Subject: [PATCH] POM Changes
@@ -34,7 +34,7 @@ index 854cd8ae7..ec33a5002 100644
          <!-- See https://checkstyle.org/checks/imports/index.html -->
          <module name="AvoidStarImport">
 diff --git a/pom.xml b/pom.xml
-index 5ca81c2d0..bd609957b 100644
+index b84d93364..58f66e311 100644
 --- a/pom.xml
 +++ b/pom.xml
 @@ -1,13 +1,20 @@
@@ -72,7 +72,7 @@ index 5ca81c2d0..bd609957b 100644
              <version>${project.version}</version>
              <scope>compile</scope>
          </dependency>
-@@ -382,11 +389,26 @@
+@@ -370,11 +377,26 @@
                  <groupId>net.md-5</groupId>
                  <artifactId>scriptus</artifactId>
                  <version>0.5.1</version>
@@ -102,7 +102,7 @@ index 5ca81c2d0..bd609957b 100644
                          <phase>initialize</phase>
                          <goals>
                              <goal>describe</goal>
-@@ -406,7 +428,7 @@
+@@ -394,7 +416,7 @@
                          <manifestEntries>
                              <Main-Class>org.bukkit.craftbukkit.Main</Main-Class>
                              <Implementation-Title>CraftBukkit</Implementation-Title>

@@ -1,14 +1,14 @@
-From fe7f51e1253eeaa25c435bade592ff1809a3cb44 Mon Sep 17 00:00:00 2001
+From 23c28f7ddbf328af568011b1ef2f87c3105b7623 Mon Sep 17 00:00:00 2001
 From: md_5 <git@md-5.net>
 Date: Tue, 5 Aug 2014 17:20:19 +0100
 Subject: [PATCH] Watchdog Thread.
 
 
 diff --git a/src/main/java/net/minecraft/server/MinecraftServer.java b/src/main/java/net/minecraft/server/MinecraftServer.java
-index 255cd86bc..2b075758e 100644
+index 251af34fc..2f7b1ad44 100644
 --- a/src/main/java/net/minecraft/server/MinecraftServer.java
 +++ b/src/main/java/net/minecraft/server/MinecraftServer.java
-@@ -1160,6 +1160,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -1172,6 +1172,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
              } catch (Throwable throwable3) {
                  MinecraftServer.LOGGER.error("Exception stopping the server", throwable3);
              } finally {
@@ -16,7 +16,7 @@ index 255cd86bc..2b075758e 100644
                  // CraftBukkit start - Restore terminal to original settings
                  try {
                      terminal.close();
-@@ -1353,6 +1354,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -1365,6 +1366,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
      }
  
      protected void tickServer(BooleanSupplier haveTime) {

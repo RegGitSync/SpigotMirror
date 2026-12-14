@@ -1,4 +1,4 @@
-From d73ca9d26af90152070bb9e5099f34ef958e3522 Mon Sep 17 00:00:00 2001
+From 52a3b3a6cf6f6d8273f6f6624ac8581843cd4132 Mon Sep 17 00:00:00 2001
 From: md_5 <git@md-5.net>
 Date: Sun, 2 Jun 2013 15:10:56 +1000
 Subject: [PATCH] Skeleton API Implementations
@@ -27,7 +27,7 @@ index 873e976e1..28a2c024e 100644
 +    // Spigot end
  }
 diff --git a/src/main/java/org/bukkit/craftbukkit/CraftWorld.java b/src/main/java/org/bukkit/craftbukkit/CraftWorld.java
-index 942a0661f..28357504f 100644
+index b1af10b77..6e5588053 100644
 --- a/src/main/java/org/bukkit/craftbukkit/CraftWorld.java
 +++ b/src/main/java/org/bukkit/craftbukkit/CraftWorld.java
 @@ -2004,4 +2004,15 @@ public class CraftWorld extends CraftRegionAccessor implements World {
@@ -105,10 +105,10 @@ index be10d200e..861739d4c 100644
 +    // Spigot end
  }
 diff --git a/src/main/java/org/bukkit/craftbukkit/entity/CraftEntity.java b/src/main/java/org/bukkit/craftbukkit/entity/CraftEntity.java
-index 8d0098c2b..72dca98d0 100644
+index 8d12b8f8f..0766e1d6d 100644
 --- a/src/main/java/org/bukkit/craftbukkit/entity/CraftEntity.java
 +++ b/src/main/java/org/bukkit/craftbukkit/entity/CraftEntity.java
-@@ -894,4 +894,15 @@ public abstract class CraftEntity implements org.bukkit.entity.Entity {
+@@ -899,4 +899,15 @@ public abstract class CraftEntity implements org.bukkit.entity.Entity {
          }
          return perm;
      }

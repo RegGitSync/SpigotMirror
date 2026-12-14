@@ -1,4 +1,4 @@
-From 233a259b418b865658924e740404e6db4e5d6358 Mon Sep 17 00:00:00 2001
+From 38d12bd0e92bcb5b2ddbedf9eddda90fca2ab25d Mon Sep 17 00:00:00 2001
 From: md_5 <git@md-5.net>
 Date: Sat, 12 Apr 2014 21:23:58 +1000
 Subject: [PATCH] BungeeCord Support
@@ -140,7 +140,7 @@ index 3d6689ee5..4bc0ad8ba 100644
  
      }
 diff --git a/src/main/java/net/minecraft/server/network/ServerLoginPacketListenerImpl.java b/src/main/java/net/minecraft/server/network/ServerLoginPacketListenerImpl.java
-index 292b2a803..19ccf6782 100644
+index 955aa1a16..f2780be47 100644
 --- a/src/main/java/net/minecraft/server/network/ServerLoginPacketListenerImpl.java
 +++ b/src/main/java/net/minecraft/server/network/ServerLoginPacketListenerImpl.java
 @@ -211,7 +211,7 @@ public class ServerLoginPacketListenerImpl implements ServerLoginPacketListener,
@@ -170,7 +170,7 @@ index 292b2a803..19ccf6782 100644
                      } else {
                          ServerLoginPacketListenerImpl.this.disconnect(Component.translatable("multiplayer.disconnect.authservers_down"));
                          ServerLoginPacketListenerImpl.LOGGER.error("Couldn't verify username because servers are unavailable");
-@@ -489,6 +489,32 @@ public class ServerLoginPacketListenerImpl implements ServerLoginPacketListener,
+@@ -488,6 +488,32 @@ public class ServerLoginPacketListenerImpl implements ServerLoginPacketListener,
          this.disconnect(ServerCommonPacketListenerImpl.DISCONNECT_UNEXPECTED_QUERY);
      }
  

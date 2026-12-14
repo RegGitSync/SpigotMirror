@@ -1,4 +1,4 @@
-From 2f3d3915c3891f8c6117f91f684590533ddebb34 Mon Sep 17 00:00:00 2001
+From 598b0f28632d7d60fdf6ff6a0fed62a5eb1db423 Mon Sep 17 00:00:00 2001
 From: md_5 <git@md-5.net>
 Date: Tue, 25 Mar 2014 16:10:01 +1100
 Subject: [PATCH] Async Operation Catching
@@ -149,7 +149,7 @@ index 5cb98dd87..ea3a53d83 100644
          if (commandMap.dispatch(sender, commandLine)) {
              return true;
 diff --git a/src/main/java/org/bukkit/craftbukkit/CraftWorld.java b/src/main/java/org/bukkit/craftbukkit/CraftWorld.java
-index 28357504f..a95332105 100644
+index 6e5588053..dc4eeff20 100644
 --- a/src/main/java/org/bukkit/craftbukkit/CraftWorld.java
 +++ b/src/main/java/org/bukkit/craftbukkit/CraftWorld.java
 @@ -280,6 +280,7 @@ public class CraftWorld extends CraftRegionAccessor implements World {
@@ -201,10 +201,10 @@ index 28357504f..a95332105 100644
          boolean oldSave = world.noSave;
  
 diff --git a/src/main/java/org/bukkit/craftbukkit/entity/CraftEntity.java b/src/main/java/org/bukkit/craftbukkit/entity/CraftEntity.java
-index 72dca98d0..390e7c548 100644
+index 0766e1d6d..ab5828f96 100644
 --- a/src/main/java/org/bukkit/craftbukkit/entity/CraftEntity.java
 +++ b/src/main/java/org/bukkit/craftbukkit/entity/CraftEntity.java
-@@ -233,6 +233,7 @@ public abstract class CraftEntity implements org.bukkit.entity.Entity {
+@@ -238,6 +238,7 @@ public abstract class CraftEntity implements org.bukkit.entity.Entity {
      @Override
      public List<org.bukkit.entity.Entity> getNearbyEntities(double x, double y, double z) {
          Preconditions.checkState(!entity.generation, "Cannot get nearby entities during world generation");

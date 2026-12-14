@@ -1,16 +1,16 @@
-From 2d412bd9d3e4ce5c96de409fa95c8e743107f115 Mon Sep 17 00:00:00 2001
+From 5cd9d947adcb08cb1a64b10b28e185dcacc81b4d Mon Sep 17 00:00:00 2001
 From: md_5 <git@md-5.net>
 Date: Thu, 26 Jan 2017 21:50:51 +0000
 Subject: [PATCH] Highly Optimized Tick Loop
 
 
 diff --git a/src/main/java/net/minecraft/server/MinecraftServer.java b/src/main/java/net/minecraft/server/MinecraftServer.java
-index 8751000c2..3a8bffdad 100644
+index 43729afc6..dc4289b32 100644
 --- a/src/main/java/net/minecraft/server/MinecraftServer.java
 +++ b/src/main/java/net/minecraft/server/MinecraftServer.java
-@@ -340,6 +340,12 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
-     public Commands vanillaCommandDispatcher;
-     private boolean forceTicks;
+@@ -352,6 +352,12 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+         }
+     }
      // CraftBukkit end
 +    // Spigot start
 +    public static final int TPS = 20;
@@ -21,7 +21,7 @@ index 8751000c2..3a8bffdad 100644
  
      public static <S extends MinecraftServer> S spin(Function<Thread, S> factory) {
          AtomicReference<S> atomicreference = new AtomicReference();
-@@ -1057,6 +1063,13 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -1069,6 +1075,13 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
  
      }
  
@@ -35,7 +35,7 @@ index 8751000c2..3a8bffdad 100644
      protected void runServer() {
          try {
              if (!this.initServer()) {
-@@ -1067,6 +1080,9 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -1079,6 +1092,9 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
              this.statusIcon = (ServerStatus.Favicon) this.loadStatusIcon().orElse(null); // CraftBukkit - decompile error
              this.status = this.buildServerStatus();
  
@@ -45,7 +45,7 @@ index 8751000c2..3a8bffdad 100644
              while (this.running) {
                  long i;
  
-@@ -1087,6 +1103,17 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -1099,6 +1115,17 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
                          this.lastOverloadWarningNanos = this.nextTickTimeNanos;
                      }
                  }

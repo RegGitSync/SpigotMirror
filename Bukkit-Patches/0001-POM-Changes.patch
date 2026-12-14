@@ -1,4 +1,4 @@
-From 82d40c2ec26b6272c5c2adb48b514d8eb3996b3e Mon Sep 17 00:00:00 2001
+From 143e90f0c907d378afecdab59f33debda1d45679 Mon Sep 17 00:00:00 2001
 From: md_5 <git@md-5.net>
 Date: Sun, 2 Jun 2013 10:36:24 +1000
 Subject: [PATCH] POM Changes
@@ -20,7 +20,7 @@ index c6dc8fc9..72f903b7 100644
          <!-- See https://checkstyle.org/checks/imports/index.html -->
          <module name="AvoidStarImport">
 diff --git a/pom.xml b/pom.xml
-index 9c3413e3..e2c37dfa 100644
+index c0364231..c96e3fa0 100644
 --- a/pom.xml
 +++ b/pom.xml
 @@ -3,14 +3,14 @@
@@ -42,7 +42,7 @@ index 9c3413e3..e2c37dfa 100644
  
      <properties>
          <skipTests>true</skipTests>
-@@ -128,6 +128,9 @@
+@@ -114,6 +114,9 @@
                  <version>0.5.1</version>
                  <executions>
                      <execution>

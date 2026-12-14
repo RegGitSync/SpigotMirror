@@ -1,4 +1,4 @@
-From bd0206d5f5f3d438daae2b87981acc5d7072ee0a Mon Sep 17 00:00:00 2001
+From a396782b3599eebd3973e1a1fe7836944a91dbfc Mon Sep 17 00:00:00 2001
 From: md_5 <git@md-5.net>
 Date: Mon, 15 May 2017 15:16:15 +1000
 Subject: [PATCH] Skeleton API Implementations
@@ -75,10 +75,10 @@ index a7a2587b..4b6b9540 100644
 +    // Spigot end
  }
 diff --git a/src/main/java/org/bukkit/entity/Entity.java b/src/main/java/org/bukkit/entity/Entity.java
-index b57969f1..a4cf548b 100644
+index c071b90f..5b4875ac 100644
 --- a/src/main/java/org/bukkit/entity/Entity.java
 +++ b/src/main/java/org/bukkit/entity/Entity.java
-@@ -766,4 +766,14 @@ public interface Entity extends Metadatable, CommandSender, Nameable, Persistent
+@@ -773,4 +773,14 @@ public interface Entity extends Metadatable, CommandSender, Nameable, Persistent
      @NotNull
      @ApiStatus.Experimental
      Entity copy(@NotNull Location to);
