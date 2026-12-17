@@ -1,4 +1,4 @@
-From bc4476e941e5637a84ec033443d1c7d596fcbe45 Mon Sep 17 00:00:00 2001
+From 64a420047fbfc7c1594e818b4930d75dd3bfa737 Mon Sep 17 00:00:00 2001
 From: Aikar <aikar@aikar.co>
 Date: Thu, 10 Jan 2013 00:18:11 -0500
 Subject: [PATCH] Spigot Timings
@@ -280,7 +280,7 @@ index b1702d9b5..1d4026f1f 100644
      }
  
 diff --git a/src/main/java/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/src/main/java/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-index 685bb0d2e..00d94db9a 100644
+index 709d307ad..f009b50d4 100644
 --- a/src/main/java/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 +++ b/src/main/java/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 @@ -384,6 +384,7 @@ public class ServerGamePacketListenerImpl extends ServerCommonPacketListenerImpl
@@ -299,7 +299,7 @@ index 685bb0d2e..00d94db9a 100644
      }
  
      private boolean tickPlayer() {
-@@ -2476,6 +2478,7 @@ public class ServerGamePacketListenerImpl extends ServerCommonPacketListenerImpl
+@@ -2470,6 +2472,7 @@ public class ServerGamePacketListenerImpl extends ServerCommonPacketListenerImpl
      }
  
      private void handleCommand(String s) {
@@ -307,7 +307,7 @@ index 685bb0d2e..00d94db9a 100644
          this.LOGGER.info(this.player.getScoreboardName() + " issued server command: " + s);
  
          CraftPlayer player = this.getCraftPlayer();
-@@ -2484,6 +2487,7 @@ public class ServerGamePacketListenerImpl extends ServerCommonPacketListenerImpl
+@@ -2478,6 +2481,7 @@ public class ServerGamePacketListenerImpl extends ServerCommonPacketListenerImpl
          this.cserver.getPluginManager().callEvent(event);
  
          if (event.isCancelled()) {
@@ -315,7 +315,7 @@ index 685bb0d2e..00d94db9a 100644
              return;
          }
  
-@@ -2495,6 +2499,8 @@ public class ServerGamePacketListenerImpl extends ServerCommonPacketListenerImpl
+@@ -2489,6 +2493,8 @@ public class ServerGamePacketListenerImpl extends ServerCommonPacketListenerImpl
              player.sendMessage(org.bukkit.ChatColor.RED + "An internal error occurred while attempting to perform this command");
              java.util.logging.Logger.getLogger(ServerGamePacketListenerImpl.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
              return;
@@ -539,10 +539,10 @@ index d8df778dc..05f0b6fdb 100644
      private static final CraftPersistentDataTypeRegistry DATA_TYPE_REGISTRY = new CraftPersistentDataTypeRegistry();
      public CraftPersistentDataContainer persistentDataContainer;
 diff --git a/src/main/java/net/minecraft/world/level/chunk/LevelChunk.java b/src/main/java/net/minecraft/world/level/chunk/LevelChunk.java
-index 67061e25e..e03cfc0ac 100644
+index 89b59da03..80ada26bb 100644
 --- a/src/main/java/net/minecraft/world/level/chunk/LevelChunk.java
 +++ b/src/main/java/net/minecraft/world/level/chunk/LevelChunk.java
-@@ -898,6 +898,7 @@ public class LevelChunk extends ChunkAccess implements DebugValueSource {
+@@ -894,6 +894,7 @@ public class LevelChunk extends ChunkAccess implements DebugValueSource {
                          ProfilerFiller profilerfiller = Profiler.get();
  
                          profilerfiller.push(this::getType);
@@ -550,7 +550,7 @@ index 67061e25e..e03cfc0ac 100644
                          BlockState blockstate = LevelChunk.this.getBlockState(blockpos);
  
                          if (this.blockEntity.getType().isValid(blockstate)) {
-@@ -915,6 +916,10 @@ public class LevelChunk extends ChunkAccess implements DebugValueSource {
+@@ -911,6 +912,10 @@ public class LevelChunk extends ChunkAccess implements DebugValueSource {
  
                          this.blockEntity.fillCrashReportCategory(crashreportcategory);
                          throw new ReportedException(crashreport);

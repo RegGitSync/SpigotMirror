@@ -1,4 +1,4 @@
-From 7f9faa540f2a52debb50c4eb2ad9aaf3af59534a Mon Sep 17 00:00:00 2001
+From e8605a416db8f530d477cf7d0b881444ddb13374 Mon Sep 17 00:00:00 2001
 From: md_5 <git@md-5.net>
 Date: Tue, 2 Jul 2013 13:07:39 +1000
 Subject: [PATCH] POM Changes
@@ -34,7 +34,7 @@ index 854cd8ae7..ec33a5002 100644
          <!-- See https://checkstyle.org/checks/imports/index.html -->
          <module name="AvoidStarImport">
 diff --git a/pom.xml b/pom.xml
-index b84d93364..58f66e311 100644
+index 587661374..10f7655e8 100644
 --- a/pom.xml
 +++ b/pom.xml
 @@ -1,13 +1,20 @@
@@ -46,7 +46,7 @@ index b84d93364..58f66e311 100644
 +    <groupId>org.spigotmc</groupId>
 +    <artifactId>spigot</artifactId>
      <packaging>jar</packaging>
-     <version>26.4-R0.1-SNAPSHOT</version>
+     <version>26.4.1-R0.1-SNAPSHOT</version>
 -    <name>CraftBukkit</name>
 +    <name>Spigot</name>
      <url>https://www.spigotmc.org/</url>
